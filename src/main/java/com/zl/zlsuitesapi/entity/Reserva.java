@@ -1,6 +1,8 @@
 package com.zl.zlsuitesapi.entity;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -8,6 +10,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -38,6 +42,14 @@ public class Reserva {
     @ManyToOne
     @JoinColumn(name = "apartamento_id")
     private Apartamento apartamento;
+
+    @ManyToMany
+    @JoinTable(
+            name = "extra_reserva",
+            joinColumns = @JoinColumn(name = "reserva_id"),
+            inverseJoinColumns = @JoinColumn(name = "servicio_id")
+    )
+    private List<ServicioExtra> servicios = new ArrayList<>();
 
     public Reserva() {
     }
@@ -104,6 +116,14 @@ public class Reserva {
         this.apartamento = apartamento;
     }
 
+    public List<ServicioExtra> getServicios() {
+        return servicios;
+    }
+
+    public void setServicios(List<ServicioExtra> servicios) {
+        this.servicios = servicios;
+    }
+
     @Override
     public String toString() {
         return "Reserva{"
@@ -116,4 +136,5 @@ public class Reserva {
                 + ", apartamento=" + apartamento.getNumero()
                 + "}";
     }
+
 }
