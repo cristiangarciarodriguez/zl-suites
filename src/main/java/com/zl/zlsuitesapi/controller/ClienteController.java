@@ -66,12 +66,11 @@ public class ClienteController {
         return respuesta;
     }
 
-    // Eliminar clienteƒ
+    // Eliminar cliente
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminarCliente(@PathVariable Long id) {
 
         Cliente cliente = clienteService.obtenerPorId(id);
-
         ResponseEntity<String> respuesta;
 
         if (cliente != null) {
@@ -80,7 +79,6 @@ public class ClienteController {
         } else {
             respuesta = ResponseEntity.notFound().build();
         }
-
         return respuesta;
     }
 }
