@@ -1,4 +1,4 @@
-package com.zl.zlsuitesapi.entity;
+package com.zl.zlsuitesapi.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

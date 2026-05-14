@@ -1,7 +1,9 @@
-package com.zl.zlsuitesapi.entity;
+package com.zl.zlsuitesapi.model;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -28,6 +30,7 @@ public class Cliente {
     @Column(nullable = false, unique = true)
     private String telefono;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "cliente")
     private List<Reserva> reservas = new ArrayList<>();
 

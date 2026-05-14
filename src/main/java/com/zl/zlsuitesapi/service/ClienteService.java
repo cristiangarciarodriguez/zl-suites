@@ -2,7 +2,7 @@ package com.zl.zlsuitesapi.service;
 
 import java.util.List;
 
-import com.zl.zlsuitesapi.entity.Cliente;
+import com.zl.zlsuitesapi.model.Cliente;
 
 public interface ClienteService {
 
