@@ -3,11 +3,13 @@ package com.zl.zlsuitesapi.service.impl;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.zl.zlsuitesapi.entity.Cliente;
 import com.zl.zlsuitesapi.repository.ClienteRepository;
 import com.zl.zlsuitesapi.service.ClienteService;
 
+@Service
 public class ClienteServiceImpl implements ClienteService {
 
     @Autowired
