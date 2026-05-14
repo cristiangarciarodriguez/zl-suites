@@ -6,4 +6,5 @@ import com.zl.zlsuitesapi.model.Apartamento;
 
 public interface ApartamentoRepository extends JpaRepository<Apartamento, Long> {
 
+    Apartamento findByNumero(Integer numero);
 }
