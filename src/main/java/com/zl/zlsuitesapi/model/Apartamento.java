@@ -3,6 +3,8 @@ package com.zl.zlsuitesapi.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -28,6 +30,7 @@ public class Apartamento {
     @Column(nullable = false)
     private Double precioNoche;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "apartamento")
     private List<Reserva> reservas = new ArrayList<>();
 
@@ -68,6 +71,14 @@ public class Apartamento {
         this.precioNoche = precioNoche;
     }
 
+    public List<Reserva> getReservas() {
+        return reservas;
+    }
+
+    public void setReservas(List<Reserva> reservas) {
+        this.reservas = reservas;
+    }
+
     @Override
     public String toString() {
         return "Apartamento{"
@@ -77,4 +88,5 @@ public class Apartamento {
                 + ", precioNoche=" + precioNoche
                 + "}";
     }
+
 }
