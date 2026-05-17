@@ -66,7 +66,7 @@ public class ReservaServiceImpl implements ReservaService {
 
     @Override
     public void eliminarReserva(Long id) {
-
+        reservaRepository.deleteById(id);
     }
 
     @Override
