@@ -27,6 +27,7 @@ public class ClienteServiceImpl implements ClienteService {
 
     @Override
     public Cliente guardarCliente(Cliente cliente) {
+        validarDatosUnicos(cliente, null);
         return clienteRepository.save(cliente);
     }
 
@@ -35,6 +36,8 @@ public class ClienteServiceImpl implements ClienteService {
         Cliente clienteActualizado = obtenerPorId(id);
 
         if (clienteActualizado != null) {
+            validarDatosUnicos(cliente, id);
+
             clienteActualizado.setNombre(cliente.getNombre());
             clienteActualizado.setEmail(cliente.getEmail());
             clienteActualizado.setTelefono(cliente.getTelefono());
@@ -47,6 +50,26 @@ public class ClienteServiceImpl implements ClienteService {
     @Override
     public void eliminarCliente(Long id) {
         clienteRepository.deleteById(id);
+    }
+
+    private void validarDatosUnicos(Cliente cliente, Long idClienteActual) {
+
+        Cliente clienteConTelefono = clienteRepository.findByTelefono(cliente.getTelefono());
+        Cliente clienteConEmail = clienteRepository.findByEmail(cliente.getEmail());
+
+        if (clienteConTelefono != null) {
+
+            if (idClienteActual == null || !clienteConTelefono.getId().equals(idClienteActual)) {
+                throw new IllegalArgumentException("Ya existe un cliente con ese teléfono");
+            }
+        }
+
+        if (clienteConEmail != null) {
+
+            if (idClienteActual == null || !clienteConEmail.getId().equals(idClienteActual)) {
+                throw new IllegalArgumentException("Ya existe un cliente con ese email");
+            }
+        }
     }
 
 }

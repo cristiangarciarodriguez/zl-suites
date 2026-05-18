@@ -46,22 +46,36 @@ public class ClienteController {
 
     //Crear nuevo cliente
     @PostMapping
-    public Cliente crearCliente(@RequestBody Cliente cliente) {
-        return clienteService.guardarCliente(cliente);
+    public ResponseEntity<?> crearCliente(@RequestBody Cliente cliente) {
+        ResponseEntity<?> respuesta;
+        try {
+            clienteService.guardarCliente(cliente);
+            respuesta = ResponseEntity.ok(cliente);
+
+        } catch (IllegalArgumentException e) {
+            respuesta = ResponseEntity.badRequest().body(e.getMessage());
+        }
+        return respuesta;
     }
 
     // Actualizar cliente
     @PutMapping("/{id}")
-    public ResponseEntity<Cliente> actualizarCliente(@PathVariable Long id, @RequestBody Cliente cliente) {
+    public ResponseEntity<?> actualizarCliente(@PathVariable Long id, @RequestBody Cliente cliente) {
+        ResponseEntity<?> respuesta;
 
-        Cliente clienteActualizado = clienteService.actualizarCliente(id, cliente);
+        try {
 
-        ResponseEntity<Cliente> respuesta;
+            Cliente clienteActualizado = clienteService.actualizarCliente(id, cliente);
 
-        if (clienteActualizado != null) {
-            respuesta = ResponseEntity.ok(clienteActualizado);
-        } else {
-            respuesta = ResponseEntity.notFound().build();
+            if (clienteActualizado != null) {
+                respuesta = ResponseEntity.ok(clienteActualizado);
+            } else {
+                respuesta = ResponseEntity.notFound().build();
+            }
+
+        } catch (IllegalArgumentException e) {
+
+            respuesta = ResponseEntity.badRequest().body(e.getMessage());
         }
         return respuesta;
     }
