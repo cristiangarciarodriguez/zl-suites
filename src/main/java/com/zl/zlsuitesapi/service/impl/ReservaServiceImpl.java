@@ -1,14 +1,20 @@
 package com.zl.zlsuitesapi.service.impl;
 
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.zl.zlsuitesapi.model.Apartamento;
+import com.zl.zlsuitesapi.model.Cliente;
 import com.zl.zlsuitesapi.model.Reserva;
 import com.zl.zlsuitesapi.model.ServicioExtra;
+import com.zl.zlsuitesapi.repository.ApartamentoRepository;
+import com.zl.zlsuitesapi.repository.ClienteRepository;
 import com.zl.zlsuitesapi.repository.ReservaRepository;
+import com.zl.zlsuitesapi.repository.ServicioExtraRepository;
 import com.zl.zlsuitesapi.service.ReservaService;
 
 @Service
@@ -17,6 +23,15 @@ public class ReservaServiceImpl implements ReservaService {
 
     @Autowired
     private ReservaRepository reservaRepository;
+
+    @Autowired
+    private ApartamentoRepository apartamentoRepository;
+
+    @Autowired
+    private ClienteRepository clienteRepository;
+
+    @Autowired
+    private ServicioExtraRepository servicioExtraRepository;
 
     @Override
     public List<Reserva> obtenerTodas() {
@@ -31,6 +46,8 @@ public class ReservaServiceImpl implements ReservaService {
 
     @Override
     public Reserva guardarReserva(Reserva reserva) {
+
+        cargarDatosCompletosReserva(reserva);
         validarReserva(reserva, null);
         reserva.setPrecioTotal(calcularPrecioTotal(reserva));
         reserva = reservaRepository.save(reserva);
@@ -43,7 +60,7 @@ public class ReservaServiceImpl implements ReservaService {
         Reserva reservaActualizada = obtenerPorId(id);
 
         if (reservaActualizada != null) {
-            // Actualizo datos
+// Actualizo datos
             reservaActualizada.setApartamento(reserva.getApartamento());
             reservaActualizada.setCliente(reserva.getCliente());
             reservaActualizada.setFechaEntrada(reserva.getFechaEntrada());
@@ -51,16 +68,15 @@ public class ReservaServiceImpl implements ReservaService {
             reservaActualizada.setNumeroHuespedes(reserva.getNumeroHuespedes());
             reservaActualizada.setServicios(reserva.getServicios());
 
+            cargarDatosCompletosReserva(reservaActualizada);
+
             //Valído la nueva reserva con los nuevos datos
             validarReserva(reservaActualizada, id);
-
-            //Vuelvo a calcular el precio de la reserva por si ha cambiado
-            //el apartamento, los dias o los servicos extras
             reservaActualizada.setPrecioTotal(calcularPrecioTotal(reservaActualizada));
 
-            //Guardo la reservaActualizada
             reservaRepository.save(reservaActualizada);
         }
+
         return reservaActualizada;
     }
 
@@ -138,5 +154,40 @@ public class ReservaServiceImpl implements ReservaService {
     @Override
     public List<Reserva> obtenerReservasPorApartamento(Integer numeroApartamento) {
         return reservaRepository.findByApartamentoNumero(numeroApartamento);
+    }
+
+
+    private void cargarDatosCompletosReserva(Reserva reserva) {
+
+        Apartamento apartamento = apartamentoRepository.findById(reserva.getApartamento().getId())
+                .orElse(null);
+
+        Cliente cliente = clienteRepository.findById(reserva.getCliente().getId())
+                .orElse(null);
+
+        List<ServicioExtra> serviciosContratados = new ArrayList<>();
+        List<ServicioExtra> serviciosPostman = reserva.getServicios();
+        ServicioExtra servicioEncontrado;
+
+        if (apartamento == null || cliente == null) {
+            throw new IllegalArgumentException("Cliente o apartamento no encontrado");
+        }
+
+        if (serviciosPostman != null) {
+            for (ServicioExtra servicioExtra : serviciosPostman) {
+                servicioEncontrado = servicioExtraRepository.findById(servicioExtra.getId())
+                        .orElse(null);
+
+                if (servicioEncontrado == null) {
+                    throw new IllegalArgumentException("Servicio extra no encontrado");
+                }
+
+                serviciosContratados.add(servicioEncontrado);
+            }
+        }
+
+        reserva.setApartamento(apartamento);
+        reserva.setCliente(cliente);
+        reserva.setServicios(serviciosContratados);
     }
 }

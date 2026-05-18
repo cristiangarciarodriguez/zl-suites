@@ -14,20 +14,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.zl.zlsuitesapi.model.Reserva;
-import com.zl.zlsuitesapi.repository.ReservaRepository;
 import com.zl.zlsuitesapi.service.ReservaService;
 
 @RestController
 @RequestMapping("/api/v1/reservas")
 public class ReservaController {
 
-    private final ReservaRepository reservaRepository;
     @Autowired
     private ReservaService reservaService;
-
-    ReservaController(ReservaRepository reservaRepository) {
-        this.reservaRepository = reservaRepository;
-    }
 
     //Obtener todas las reservas
     @GetMapping
@@ -84,7 +78,7 @@ public class ReservaController {
         ResponseEntity<?> respuesta;
 
         try {
-            reservaService.guardarReserva(reserva);
+            reserva = reservaService.guardarReserva(reserva);
             respuesta = ResponseEntity.ok(reserva);
         } catch (IllegalArgumentException e) {
             respuesta = ResponseEntity.badRequest().body(e.getMessage());
@@ -96,6 +90,7 @@ public class ReservaController {
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarReserva(@PathVariable Long id, @RequestBody Reserva reserva) {
         ResponseEntity<?> respuesta;
+
         try {
             Reserva reservaActualizada = reservaService.actualizarReserva(id, reserva);
             if (reservaActualizada != null) {
