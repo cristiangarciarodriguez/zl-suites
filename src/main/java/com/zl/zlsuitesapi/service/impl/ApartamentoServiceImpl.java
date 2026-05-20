@@ -28,6 +28,13 @@ public class ApartamentoServiceImpl implements ApartamentoService {
 
     @Override
     public Apartamento guardarApartamento(Apartamento apartamento) {
+
+        Apartamento apartamentoEncontrado = apartamentoRepository.findByNumero(apartamento.getNumero());
+
+        if (apartamentoEncontrado != null) {
+            throw new IllegalArgumentException("Ya existe un apartamento con ese número");
+        }
+
         return apartamentoRepository.save(apartamento);
     }
 
@@ -52,7 +59,14 @@ public class ApartamentoServiceImpl implements ApartamentoService {
 
     @Override
     public void eliminarApartamento(Long id) {
-        apartamentoRepository.deleteById(id);
+        Apartamento apartamento = obtenerPorId(id);
+        if (apartamento.getReservas().isEmpty()) {
+            apartamentoRepository.deleteById(id);
+        } else {
+            throw new IllegalArgumentException(
+                    "No se puede eliminar un apartamento con reservas"
+            );
+        }
     }
 
     @Override

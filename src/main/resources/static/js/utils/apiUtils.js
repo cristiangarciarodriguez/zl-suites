@@ -19,5 +19,14 @@ export async function fetchApi(method = 'GET', ruta, body = null) {
         });
     }
 
-    return await respuesta.json();
+    if (!respuesta.ok) {
+        const mensaje = await respuesta.text();
+        throw new Error(mensaje);
+    }
+
+    if (method === "DELETE") {
+        return null;
+    } else {
+        return await respuesta.json();
+    }
 }

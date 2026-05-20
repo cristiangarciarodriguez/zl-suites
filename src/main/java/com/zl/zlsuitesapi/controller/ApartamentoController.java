@@ -62,8 +62,17 @@ public class ApartamentoController {
 
     // Crear nuevo apartamento
     @PostMapping
-    public Apartamento crearApartamento(@RequestBody Apartamento apartamento) {
-        return apartamentoService.guardarApartamento(apartamento);
+    public ResponseEntity<?> crearApartamento(@RequestBody Apartamento apartamento) {
+
+        ResponseEntity<?> respuesta;
+
+        try {
+            apartamento = apartamentoService.guardarApartamento(apartamento);
+            respuesta = ResponseEntity.ok(apartamento);
+        } catch (IllegalArgumentException e) {
+            respuesta = ResponseEntity.badRequest().body(e.getMessage());
+        }
+        return respuesta;
     }
 
     // Actualizar apartamento
@@ -103,8 +112,15 @@ public class ApartamentoController {
         ResponseEntity<String> respuesta;
 
         if (apartamento != null) {
-            apartamentoService.eliminarApartamento(id);
-            respuesta = ResponseEntity.ok("Apartamento eliminado con éxito");
+            // Intento eliminar el apartamento.
+            // Si no se puede eliminar, recojo la excepción lanzada
+            // por el service y devuelvo el mensaje como respuesta HTTP.
+            try {
+                apartamentoService.eliminarApartamento(id);
+                respuesta = ResponseEntity.ok("Apartamento eliminado con éxito");
+            } catch (IllegalArgumentException e) {
+                respuesta = ResponseEntity.badRequest().body(e.getMessage());
+            }
         } else {
             respuesta = ResponseEntity.notFound().build();
         }
