@@ -1,4 +1,4 @@
-import { fetchApi } from "../utils/apiUtils";
+import { fetchApi } from "../utils/apiUtils.js";
 
 export const ApartamentoAPI = {
     obtenerTodos: () => fetchApi("GET", "/apartamentos"),
