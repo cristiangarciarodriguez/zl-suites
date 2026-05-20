@@ -1,15 +1,12 @@
 import { crearBarraNavegacion } from "../components/navbar.js";
-
-const URL_APARTAMENTOS = "http://localhost:8080/api/v1/apartamentos";
+import { ApartamentoAPI } from "../api/apartamentoAPI.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
 
     document.getElementById("navbar").innerHTML = crearBarraNavegacion();
-
     const root = document.getElementById("root");
 
-    const respuesta = await fetch(URL_APARTAMENTOS);
-    const apartamentos = await respuesta.json();
+    const apartamentos = await ApartamentoAPI.obtenerTodos()
 
     let listaApartamentos = "";
 
@@ -27,8 +24,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                     <p>Capacidad:${apartamento.capacidad}</p>
                     <p>Precio:${apartamento.precioNoche} €</p>
                     <div class="acciones-tarjeta">
-                        <button class="boton-editar"data-id="${apartamento.id}">Editar</button>
-                        <button class="boton-eliminar"data-id="${apartamento.id}">Eliminar</button>
+                        <button class="boton-editar" data-id="${apartamento.id}">Editar</button>
+                        <button class="boton-eliminar" data-id="${apartamento.id}">Eliminar</button>
                     </div>
                 </article>
             `;
@@ -44,7 +41,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <section class="formulario">
             <h3>Nuevo apartamento</h3>
             <form id="form-apartamento">
-                <input type="number" id="numero" placeholde r= "Número de apartamento">
+                <input type="number" id="numero" placeholder= "Número de apartamento">
                 <input type="number" id="capacidad" placeholder="Capacidad">
                 <input type="number" id="precioNoche" placeholder="Precio por noche">
                 <button type="submit">Guardar apartamento</button>
