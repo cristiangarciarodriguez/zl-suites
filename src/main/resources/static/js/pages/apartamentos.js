@@ -52,4 +52,40 @@ document.addEventListener("DOMContentLoaded", async () => {
             ${listaApartamentos}
         </section>
     `;
+
+    const formulario = document.getElementById("form-apartamento")
+
+    formulario.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const apartamento = {
+            "numero": document.getElementById("numero").value,
+            "capacidad": document.getElementById("capacidad").value,
+            "precioNoche": document.getElementById("precioNoche").value
+        }
+
+        try {
+            await ApartamentoAPI.crear(apartamento);
+            location.reload()
+        } catch (error) {
+            alert(error.message)
+        }
+
+    })
+
+    const botonesEliminar = document.querySelectorAll(".boton-eliminar")
+
+    for (const boton of botonesEliminar) {
+        boton.addEventListener("click", async () => {
+            const id = boton.dataset.id;
+
+            try {
+                await ApartamentoAPI.eliminar(id);
+                location.reload();
+            } catch (error) {
+                alert(error.message)
+            }
+
+        })
+    }
 });
