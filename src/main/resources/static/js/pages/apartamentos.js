@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     <p>Capacidad:${apartamento.capacidad}</p>
                     <p>Precio:${apartamento.precioNoche} €</p>
                     <div class="acciones-tarjeta">
-                        <button class="boton-editar" data-id="${apartamento.id}">Editar</button>
+                        <a class="boton-editar" href="apartamentoDetalle.html?id=${apartamento.id}">Editar</a>
                         <button class="boton-eliminar" data-id="${apartamento.id}">Eliminar</button>
                     </div>
                 </article>
@@ -78,14 +78,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     for (const boton of botonesEliminar) {
         boton.addEventListener("click", async () => {
             const id = boton.dataset.id;
-
             try {
                 await ApartamentoAPI.eliminar(id);
                 location.reload();
             } catch (error) {
                 alert(error.message)
             }
-
         })
     }
 });
