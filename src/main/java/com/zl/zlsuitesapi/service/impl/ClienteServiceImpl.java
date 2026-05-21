@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.zl.zlsuitesapi.model.Cliente;
+import com.zl.zlsuitesapi.model.Reserva;
 import com.zl.zlsuitesapi.repository.ClienteRepository;
 import com.zl.zlsuitesapi.service.ClienteService;
 
@@ -70,6 +71,18 @@ public class ClienteServiceImpl implements ClienteService {
                 throw new IllegalArgumentException("Ya existe un cliente con ese email");
             }
         }
+    }
+
+    @Override
+    public List<Reserva> obtenerReservas(Long id) {
+        Cliente cliente = obtenerPorId(id);
+        List<Reserva> reservas = null;
+
+        if (cliente != null) {
+            reservas = cliente.getReservas();
+        }
+
+        return reservas;
     }
 
 }

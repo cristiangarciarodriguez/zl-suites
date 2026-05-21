@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.zl.zlsuitesapi.model.Cliente;
+import com.zl.zlsuitesapi.model.Reserva;
 import com.zl.zlsuitesapi.service.ClienteService;
 
 @RestController
@@ -29,7 +30,7 @@ public class ClienteController {
         return clienteService.obtenerTodos();
     }
 
-    //Obtener tarea especifica por id
+    //Obtener cliente especifica por id
     @GetMapping("/{id}")
     public ResponseEntity<Cliente> obtenerPorId(@PathVariable Long id) {
         Cliente cliente = clienteService.obtenerPorId(id);
@@ -38,6 +39,20 @@ public class ClienteController {
 
         if (cliente != null) {
             respuesta = ResponseEntity.ok(cliente);
+        } else {
+            respuesta = ResponseEntity.notFound().build();
+        }
+        return respuesta;
+    }
+
+    //Obtener reservas de un cliente
+    @GetMapping("/{id}/reservas")
+    public ResponseEntity<List<Reserva>> obtenerReservas(@PathVariable Long id) {
+        List<Reserva> reservas = clienteService.obtenerReservas(id);
+        ResponseEntity<List<Reserva>> respuesta;
+
+        if (reservas != null) {
+            respuesta = ResponseEntity.ok(reservas);
         } else {
             respuesta = ResponseEntity.notFound().build();
         }
