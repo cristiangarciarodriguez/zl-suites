@@ -5,6 +5,8 @@ export const ClienteAPI = {
 
     obtenerPorId: (id) => fetchApi("GET", `/clientes/${id}`),
 
+    obtenerReservas: (id) => fetchApi("GET", `/clientes/${id}/reservas`),
+
     crear: (cliente) => fetchApi("POST", "/clientes", cliente),
 
     actualizar: (cliente, id) => fetchApi("PUT", `/clientes/${id}`, cliente),
