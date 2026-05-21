@@ -1,12 +1,13 @@
 export function crearTarjetaReserva(reserva) {
     return `
-        <article class="tarjeta">
-            <h3>Reserva ${reserva.id}</h3>
+        <a href="reservaDetalle.html?id=${reserva.id}"
+           class="tarjeta tarjeta-enlace">
 
-            <p>Reserva a nombre de: ${reserva.cliente.nombre}</p>
+            <h3>Reserva ${reserva.id}</h3>
+            <p>Cliente: ${reserva.cliente.nombre}</p>
+            <p>Apartamento: ${reserva.apartamento.numero}</p>
             <p>Entrada: ${reserva.fechaEntrada}</p>
             <p>Salida: ${reserva.fechaSalida}</p>
-            <p>Total: ${reserva.precioTotal} €</p>
-        </article>
+        </a>
     `;
 }
