@@ -103,8 +103,12 @@ public class ClienteController {
         ResponseEntity<String> respuesta;
 
         if (cliente != null) {
-            clienteService.eliminarCliente(id);
-            respuesta = ResponseEntity.ok("Cliente eliminado correctamente");
+            try {
+                clienteService.eliminarCliente(id);
+                respuesta = ResponseEntity.ok("Cliente eliminado correctamente");
+            } catch (IllegalArgumentException e) {
+                respuesta = ResponseEntity.badRequest().body(e.getMessage());
+            }
         } else {
             respuesta = ResponseEntity.notFound().build();
         }

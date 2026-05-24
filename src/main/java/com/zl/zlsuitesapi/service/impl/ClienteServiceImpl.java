@@ -50,6 +50,12 @@ public class ClienteServiceImpl implements ClienteService {
 
     @Override
     public void eliminarCliente(Long id) {
+        Cliente cliente = obtenerPorId(id);
+        if (!cliente.getReservas().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "No se puede eliminar un cliente con reservas asociadas"
+            );
+        }
         clienteRepository.deleteById(id);
     }
 

@@ -7,11 +7,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     document.getElementById("navbar").innerHTML = crearBarraNavegacion();
     const parametros = new URLSearchParams(window.location.search);
-    const idcliente = parametros.get("id")
+    const idCliente = parametros.get("id")
     const root = document.getElementById("root");
 
-    const cliente = await ClienteAPI.obtenerPorId(idcliente);
-    const reservas = await ClienteAPI.obtenerReservas(idcliente);
+    const cliente = await ClienteAPI.obtenerPorId(idCliente);
+    const reservas = await ClienteAPI.obtenerReservas(idCliente);
 
     document.title = `${cliente.nombre}`
 
@@ -42,6 +42,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             <input type="text" id="telefono" placeholder="Teléfono" value="${cliente.telefono}">
 
             <button type="submit">Guardar cambios</button>
+            <button id="boton-eliminar">Eliminar cliente</button>
         </form>
     </section>
 
@@ -67,7 +68,21 @@ document.addEventListener("DOMContentLoaded", async () => {
             telefono: document.getElementById("telefono").value,
         }
 
-        await ClienteAPI.actualizar(cliente, idcliente);
+        await ClienteAPI.actualizar(cliente, idCliente);
         location.reload()
     })
+
+    //ELiminar cliente
+    const botonEliminar = document.getElementById("boton-eliminar");
+    botonEliminar.addEventListener("click", async () => {
+        const confirmar = confirm("¿Seguro que quieres eliminar este cliente?");
+        if (confirmar) {
+            try {
+                await ClienteAPI.eliminar(idCliente);
+                window.location.href = "clientes.html";
+            } catch (error) {
+                alert(error.message)
+            }
+        }
+    });
 })
