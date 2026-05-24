@@ -1,5 +1,6 @@
 import { crearBarraNavegacion } from "../components/navbar.js";
 import { ClienteAPI } from "../api/clienteAPI.js";
+import { crearTarjetaCliente } from "../components/clienteTarjeta.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -7,24 +8,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const root = document.getElementById("root")
 
     const clientes = await ClienteAPI.obtenerTodos();
-
-    let listaClientes = "";
-
-    if (clientes.length == 0) {
-        listaClientes = `
-        <p class="mensaje-vacio"> No hay servicios extra registrados</p>`
-    } else {
-        // Creo la tarjeta de cada cliente con informacion básica
-        for (const cliente of clientes) {
-            listaClientes += `
-            <a href="clienteDetalle.html?id=${cliente.id}" class="tarjeta tarjeta-enlace">
-                <h3>${cliente.nombre}</h3>
-                <p>Email: ${cliente.email}</p>
-                <p>Teléfono: ${cliente.telefono}</p>
-            </a>
-            `
-        }
-    }
 
     root.innerHTML = `
     <section class="hero">
@@ -42,10 +25,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         </form>
     </section>
 
-    <section class="contenedor-tarjetas">
-    ${listaClientes}
+    <section class="hero">
+        <h3>Lista de clientes</h3>
+        <input type="text" id="buscador-clientes" placeholder="Filtrar clientes">
+    </section>
+
+    <section id="contenedor-clientes" class="contenedor-tarjetas">
     </section>
     `
+    pintarClientes(clientes, false);
 
     //Creo nuevo cliente desde formulario
     const formulario = document.getElementById("form-cliente")
@@ -59,5 +47,44 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
         await ClienteAPI.crear(cliente);
         location.reload()
+    })
+
+
+    function pintarClientes(clientesAPintar, inputBusquedaUtilizado = false) {
+        let listaClientes = ""
+        if (clientesAPintar.length == 0) {
+            if (inputBusquedaUtilizado) {
+                listaClientes =
+                    `<p class="mensaje-vacio">No hay clientes que coincidan con la búsqueda</p>`
+            } else {
+                listaClientes =
+                    `<p class="mensaje-vacio"> No hay clientes registrados</p>`
+            }
+        } else {
+            for (const cliente of clientesAPintar) {
+                listaClientes += crearTarjetaCliente(cliente)
+            }
+        }
+        document.getElementById("contenedor-clientes").innerHTML = listaClientes;
+    }
+
+    // Filtrar clientes
+
+    const inputFiltrar = document.getElementById("buscador-clientes");
+
+    inputFiltrar.addEventListener("input", () => {
+
+        let textoInput = inputFiltrar.value.toLowerCase();
+
+        const clientesFiltrados = []
+        for (const cliente of clientes) {
+            if (cliente.nombre.toLowerCase().includes(textoInput) ||
+                cliente.email.toLowerCase().includes(textoInput) ||
+                cliente.telefono.includes(textoInput)
+            ) {
+                clientesFiltrados.push(cliente);
+            }
+        }
+        pintarClientes(clientesFiltrados, true)
     })
 })
