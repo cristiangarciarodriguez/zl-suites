@@ -74,8 +74,13 @@ public class ServicioExtraController {
         ResponseEntity<String> respuesta;
 
         if (servicio != null) {
-            servicioExtraService.eliminarServicio(id);
-            respuesta = ResponseEntity.ok("Servicio eliminado correctamente");
+            try {
+                servicioExtraService.eliminarServicio(id);
+                respuesta = ResponseEntity.ok("Servicio eliminado correctamente");
+            } catch (Exception e) {
+                respuesta = ResponseEntity.badRequest()
+                        .body("No se puede eliminar un servicio aosciado a reservas");
+            }
         } else {
             respuesta = ResponseEntity.notFound().build();
         }
