@@ -105,6 +105,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         ${listaReservas}
     </section>
     `
+    //Bloqueo los dias seleccionables anteriores a hoy en el input de la fecha
+    const hoy = new Date().toISOString().split("T")[0];
+
+    document.getElementById("fechaEntrada").min = hoy;
+    document.getElementById("fechaSalida").min = hoy;
     pintarReservas(reservas)
 
     //Crear nueva reserva desde formulario

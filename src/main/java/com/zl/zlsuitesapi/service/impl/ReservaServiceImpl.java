@@ -1,5 +1,6 @@
 package com.zl.zlsuitesapi.service.impl;
 
+import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
@@ -131,14 +132,21 @@ public class ReservaServiceImpl implements ReservaService {
 
     @Override
     public void validarReserva(Reserva reserva, Long idReservaActual) {
+        //Compruebo que la fecha de entrada no se anterior al momento en el que se hace la reserva
+        if (reserva.getFechaEntrada().isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de entrada no puede ser anterior a hoy");
+        }
+
         // Compruebo que el número de huespedes no sea menos que 1
         if (reserva.getNumeroHuespedes() == null || reserva.getNumeroHuespedes() <= 0) {
             throw new IllegalArgumentException("El númeor de huespedes es obligatorio");
         }
+
         //Compruebo disponibilidad
         if (!comprobarDisponibilidad(reserva, idReservaActual)) {
             throw new IllegalArgumentException("Apartamento ocupado en esas fechas");
         }
+
         // Compruebo capacidad
         if (reserva.getApartamento().getCapacidad() < reserva.getNumeroHuespedes()) {
             throw new IllegalArgumentException("El número de huéspedes supera la capacidad del apartamento");
