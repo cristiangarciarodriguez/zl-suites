@@ -131,6 +131,10 @@ public class ReservaServiceImpl implements ReservaService {
 
     @Override
     public void validarReserva(Reserva reserva, Long idReservaActual) {
+        // Compruebo que el número de huespedes no sea menos que 1
+        if (reserva.getNumeroHuespedes() == null || reserva.getNumeroHuespedes() <= 0) {
+            throw new IllegalArgumentException("El númeor de huespedes es obligatorio");
+        }
         //Compruebo disponibilidad
         if (!comprobarDisponibilidad(reserva, idReservaActual)) {
             throw new IllegalArgumentException("Apartamento ocupado en esas fechas");
@@ -155,7 +159,6 @@ public class ReservaServiceImpl implements ReservaService {
     public List<Reserva> obtenerReservasPorApartamento(Integer numeroApartamento) {
         return reservaRepository.findByApartamentoNumero(numeroApartamento);
     }
-
 
     private void cargarDatosCompletosReserva(Reserva reserva) {
 
