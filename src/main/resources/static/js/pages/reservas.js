@@ -95,4 +95,36 @@ document.addEventListener("DOMContentLoaded", async () => {
         ${listaReservas}
     </section>
 `;
+
+    //Crear nueva reserva desde formulario
+    const formulario = document.getElementById("form-reserva")
+    formulario.addEventListener("submit", async (event) => {
+        event.preventDefault()
+
+        const checkboxes = document.querySelectorAll(".checkbox-servicio-extra")
+        let serviciosContratados = []
+
+        for (const checkbox of checkboxes) {
+            if (checkbox.checked) {
+                serviciosContratados.push({
+                    "id": checkbox.value
+                })
+            }
+        }
+
+        const reserva = {
+            "fechaEntrada": document.getElementById("fechaEntrada").value,
+            "fechaSalida": document.getElementById("fechaSalida").value,
+            "numeroHuespedes": document.getElementById("numeroHuespedes").value,
+            "cliente": {
+                "id": document.getElementById("cliente").value
+            },
+            "apartamento": {
+                "id": document.getElementById("apartamento").value
+            },
+            "servicios": serviciosContratados
+        }
+        await ReservaAPI.crear(reserva)
+        location.reload()
+    })
 })
