@@ -46,11 +46,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     `;
     }
 
-    // Creo la lista de reservas
-    for (const reserva of reservas) {
-        listaReservas += crearTarjetaReserva(reserva)
-    }
-
     root.innerHTML = `
     <section class="hero">
         <h2>Reservas</h2>
@@ -74,8 +69,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             <input type="date" id="fechaEntrada">
             <input type="date" id="fechaSalida">
-            <input type="number" id="numeroHuespedes" placeholder="Número de huéspedes">
-
+            <input type="number" id="numeroHuespedes" min="1" placeholder="Número de huéspedes" required>
             <div class="contenedor-servicios">
                 <h4>Servicios extra</h4>
                 ${checkboxServicios}
@@ -87,14 +81,31 @@ document.addEventListener("DOMContentLoaded", async () => {
     </section>
 
     <section class="hero">
+
         <h3>Lista de reservas</h3>
-        <input type="text" id="buscador-reservas" placeholder="Filtrar por cliente">
+
+        <div class="filtros-reservas">
+            <input type="text" id="filtro-cliente" placeholder="Buscar cliente">
+
+            <select id="filtro-apartamento">
+                <option value="">Todos los apartamentos</option>
+                ${opcionesApartamentos}
+            </select>
+
+            <select id="filtro-estado">
+                <option value="todas">Todas</option>
+                <option value="activas">Activas</option>
+                <option value="pasadas">Pasadas</option>
+            </select>
+
+        </div>
     </section>
 
     <section id="contenedor-reservas" class="contenedor-tarjetas">
         ${listaReservas}
     </section>
-`;
+    `
+    pintarReservas(reservas)
 
     //Crear nueva reserva desde formulario
     const formulario = document.getElementById("form-reserva")
@@ -124,7 +135,85 @@ document.addEventListener("DOMContentLoaded", async () => {
             },
             "servicios": serviciosContratados
         }
-        await ReservaAPI.crear(reserva)
-        location.reload()
+        try {
+            await ReservaAPI.crear(reserva)
+            location.reload()
+        } catch (error) {
+            alert(error.message)
+        }
     })
+    // Función para pintar las reservas
+    function pintarReservas(reservasAPintar) {
+        let listaReservas = ""
+        if (reservasAPintar.length == 0) {
+            listaReservas = `
+            <p class="mensaje-vacio">
+                "No hay reservas que coincidan"
+            </p>
+            `
+        } else {
+            for (const reserva of reservasAPintar) {
+                listaReservas += crearTarjetaReserva(reserva)
+            }
+        }
+        document.getElementById("contenedor-reservas").innerHTML = listaReservas;
+    }
+    // Filtrar reservas
+
+    const inputCliente = document.getElementById("filtro-cliente")
+    const selectApartamento = document.getElementById("filtro-apartamento");
+    const selectEstado = document.getElementById("filtro-estado");
+
+    inputCliente.addEventListener("input", () => {
+        aplicarFiltros();
+    })
+    selectApartamento.addEventListener("change", () => {
+        aplicarFiltros();
+    })
+    selectEstado.addEventListener("change", () => {
+        aplicarFiltros();
+    })
+
+    function aplicarFiltros() {
+
+        let reservasFiltradas = reservas;
+        const textoCliente = inputCliente.value.toLowerCase();
+        const apartamentoSeleccionado = selectApartamento.value;
+        const estadoSeleccionado = selectEstado.value;
+
+        // filtro cliente
+        if (textoCliente != "") {
+            reservasFiltradas = reservasFiltradas.filter(reserva =>
+                reserva.cliente.nombre.toLowerCase().includes(textoCliente)
+            );
+        }
+
+        // filtro apartamento
+        if (apartamentoSeleccionado != "") {
+            reservasFiltradas = reservasFiltradas.filter(reserva =>
+                reserva.apartamento.id == apartamentoSeleccionado
+            );
+        }
+
+        // filtro estado
+        if (estadoSeleccionado != "todas") {
+            reservasFiltradas = reservasFiltradas.filter(reserva => {
+                const fechaSalida = new Date(reserva.fechaSalida);
+                fechaSalida.setHours(12, 0, 0, 0);
+                const reservaActiva = fechaSalida >= new Date();
+                let mostrarReserva = false;
+
+                if (estadoSeleccionado == "activas") {
+                    mostrarReserva = reservaActiva;
+                }
+
+                if (estadoSeleccionado == "pasadas") {
+                    mostrarReserva = !reservaActiva;
+                }
+                return mostrarReserva;
+            });
+        }
+        pintarReservas(reservasFiltradas);
+    }
+
 })
