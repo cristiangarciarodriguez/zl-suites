@@ -445,3 +445,96 @@ button:hover {
 .cabecera-reservas-apartamento h2 {
     font-size: 30px;
 }
+
+/* RESERVAS */
+.reserva-activa {
+    border-left: 6px solid #16a34a;
+}
+
+.reserva-pasada {
+    border-left: 6px solid #9ca3af;
+}
+
+.filtros-reservas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.contenedor-servicios {
+    display: grid;
+    gap: 12px;
+}
+
+.checkbox-servicio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-servicio input {
+    width: auto;
+}
+
+/* DETALLE RESERVA */
+.detalle-reserva p {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.detalle-reserva strong {
+    color: #111827;
+}
+
+.lista-servicios {
+    margin-left: 24px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.lista-servicios li {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    padding: 12px 16px;
+    border-radius: 12px;
+}
+
+.detalle-reserva a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.detalle-reserva a:hover {
+    text-decoration: underline;
+}
+
+/* SERVICIOS */
+.precio-servicio {
+    display: inline-block;
+    margin: 18px 0;
+    padding: 10px 16px;
+    background: #f3f4f6;
+    border-radius: 12px;
+    font-size: 18px;
+    font-size: bold;
+}
+
+.formulario-edicion-servicio {
+    margin-top: 18px;
+    display: grid;
+    gap: 12px
+}
+
+.oculto {
+    display: none;
+}
+
+/* MENSAJES VACIO */
+.mensaje-vacio {
+    color: #6b7280;
+    font-size: 17px;
+}
