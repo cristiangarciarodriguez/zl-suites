@@ -28,26 +28,63 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     root.innerHTML = `
-    <section class="hero">
-        <h2>${cliente.nombre}</h2>
-        <p>Detalle del cliente y reservas asociadas.</p>
-    </section>
+    <section class="panel-cliente">
 
-    <section class="formulario">
-        <h3>Datos del cliente</h3>
+        <div class="cliente-header">
+            <div class="icono-cliente">👤</div>
 
-        <form id="form-cliente">
-            <input type="text" id="nombre" placeholder="Nombre y apellidos" value="${cliente.nombre}">
-            <input type="email" id="email" placeholder="Correo electrónico" value="${cliente.email}">
-            <input type="text" id="telefono" placeholder="Teléfono" value="${cliente.telefono}">
+            <div class="cliente-info">
+                <h2>${cliente.nombre}</h2>
+
+                <div class="resumen-cliente">
+                    <div class="resumen-card">
+                        <span>Email</span>
+                        <strong>${cliente.email}</strong>
+                    </div>
+
+                    <div class="resumen-card">
+                        <span>Teléfono</span>
+                        <strong>${cliente.telefono}</strong>
+                    </div>
+
+                    <div class="resumen-card">
+                        <span>Reservas</span>
+                        <strong>${reservas.length}</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="separador"></div>
+
+        <h3>Editar datos del cliente</h3>
+
+        <form id="form-cliente" class="form-cliente-detalle">
+            <div class="campo-formulario">
+                <label for="nombre">Nombre y apellidos</label>
+                <input type="text" id="nombre" value="${cliente.nombre}">
+            </div>
+
+            <div class="campo-formulario">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" value="${cliente.email}">
+            </div>
+
+            <div class="campo-formulario">
+                <label for="telefono">Teléfono</label>
+                <input type="text" id="telefono" value="${cliente.telefono}">
+            </div>
 
             <button type="submit">Guardar cambios</button>
-            <button id="boton-eliminar">Eliminar cliente</button>
+            <button type="button" id="boton-eliminar" class="boton-eliminar">
+                Eliminar cliente
+            </button>
         </form>
+
     </section>
 
-    <section class="hero">
-        <h3>Reservas de ${cliente.nombre}</h3>
+    <section class="cabecera-reservas-cliente">
+        <h2>Reservas del cliente</h2>
     </section>
 
     <section class="contenedor-tarjetas">
