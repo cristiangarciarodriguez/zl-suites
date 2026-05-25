@@ -342,3 +342,106 @@ button:hover {
 .cabecera-reservas-cliente h2 {
     font-size: 30px;
 }
+
+/* APARTAMENTOS */
+
+.tarjeta-apartamento {
+    padding: 28px;
+}
+
+.tarjeta-apartamento h3 {
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+/* DETALLE APARTAMENTO */
+.panel-apartamento {
+    width: 90%;
+    margin: 45px auto;
+    background: white;
+    padding: 42px;
+    border-radius: 24px;
+    box-shadow: 0 16px 40px rgba(17, 24, 39, 0.1);
+}
+
+.apartamento-header {
+    display: flex;
+    gap: 34px;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.icono-apartamento {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #dcfce7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 58px;
+}
+
+.apartamento-info {
+    flex: 1
+}
+
+.apartameanto-info h2 {
+    font-size: 42px;
+    margin-bottom: 24px;
+}
+
+.resumen-apartamento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.resumen-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 24px;
+    background: #f9fafb;
+}
+
+.resumen-card span {
+    display: block;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.resumen-card strong {
+    font-size: 22px;
+}
+
+.estado-disponible {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 15px;
+}
+
+.form-apartamento-detalle {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    align-items: end;
+    margin-top: 30px;
+}
+
+.panel-apartamento h3 {
+    font-size: 30px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.cabecera-reservas-apartamento {
+    width: 90%;
+    margin: 50px auto 20px auto;
+}
+
+.cabecera-reservas-apartamento h2 {
+    font-size: 30px;
+}
