@@ -19,16 +19,24 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else {
         for (const apartamento of apartamentos) {
             listaApartamentos += `
-                <article class="tarjeta">
-                    <h3>Apartamento ${apartamento.numero}</h3>
-                    <p>Capacidad:${apartamento.capacidad}</p>
-                    <p>Precio:${apartamento.precioNoche} €</p>
-                    <div class="acciones-tarjeta">
-                        <a class="boton-editar" href="apartamentoDetalle.html?id=${apartamento.id}">Editar</a>
-                        <button class="boton-eliminar" data-id="${apartamento.id}">Eliminar</button>
-                    </div>
-                </article>
-            `;
+    <article class="tarjeta tarjeta-apartamento">
+        <h3>Apartamento ${apartamento.numero}</h3>
+        <div class="datos-tarjeta">
+            <div>
+                <span>Capacidad</span>
+                <strong>${apartamento.capacidad}</strong>
+            </div>
+            <div>
+                <span>Precio/noche</span>
+                <strong>${apartamento.precioNoche} €</strong>
+            </div>
+        </div>
+        <div class="acciones-tarjeta">
+            <a class="boton-editar" href="apartamentoDetalle.html?id=${apartamento.id}">Editar</a>
+            <button class="boton-eliminar" data-id="${apartamento.id}">Eliminar</button>
+        </div>
+    </article>
+`;
         }
     }
 

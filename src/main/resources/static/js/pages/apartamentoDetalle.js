@@ -27,19 +27,58 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     root.innerHTML = `
-    <section class="formulario">
-        <h2>Editar apartamento</h2>
+    <section class="panel-apartamento">
 
-        <form id="form-apartamento">
-            <input type="number" id="numero" value="${apartamento.numero}">
-            <input type="number" id="capacidad" value="${apartamento.capacidad}">
-            <input type="number" id="precioNoche" value="${apartamento.precioNoche}">
+        <div class="apartamento-header">
+            <div class="icono-apartamento">🏢</div>
+
+            <div class="apartamento-info">
+                <h2>Apartamento ${apartamento.numero}</h2>
+
+                <div class="resumen-apartamento">
+                    <div class="resumen-card">
+                        <span>Capacidad</span>
+                        <strong>${apartamento.capacidad} huéspedes</strong>
+                    </div>
+
+                    <div class="resumen-card">
+                        <span>Precio por noche</span>
+                        <strong>${apartamento.precioNoche} €</strong>
+                    </div>
+
+                    <div class="resumen-card">
+                        <span>Estado</span>
+                        <strong class="estado-disponible">Disponible</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="separador"></div>
+        <h3>Editar datos del apartamento</h3>
+
+        <form id="form-apartamento" class="form-apartamento-detalle">
+            <div class="campo-formulario">
+                <label for="numero">Número de apartamento</label>
+                <input type="number" id="numero" value="${apartamento.numero}">
+            </div>
+
+            <div class="campo-formulario">
+                <label for="capacidad">Capacidad</label>
+                <input type="number" id="capacidad" value="${apartamento.capacidad}">
+            </div>
+
+            <div class="campo-formulario">
+                <label for="precioNoche">Precio por noche (€)</label>
+                <input type="number" id="precioNoche" value="${apartamento.precioNoche}">
+            </div>
+
             <button type="submit">Guardar cambios</button>
         </form>
+
     </section>
 
-    <section class="hero">
-        <h2>Reservas apartamento ${apartamento.numero}</h2>
+    <section class="cabecera-reservas-apartamento">
+        <h2>Reservas de este apartamento</h2>
     </section>
 
     <section class="contenedor-tarjetas">
