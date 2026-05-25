@@ -66,3 +66,84 @@ nav h1 {
     color: #6b7280;
     font-size: 17px;
 }
+
+/* FORMULARIOS */
+
+.formulario {
+    width: 90%;
+    margin: 0 auto 36px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(17, 24, 39, 0.08);
+}
+
+.formulario h2,
+.formulario h3,
+.formulario h4 {
+    margin-bottom: 20px;
+}
+
+.formulario form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    align-items: end;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: rgb(172, 130, 23);
+}
+
+
+/* BOTONES */
+
+button,
+.boton-editar {
+    padding: 13px 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    text-align: center;
+}
+
+button {
+    background: #011032;
+    color: white;
+}
+
+button:hover {
+    background: #ac901ea0;
+}
+
+.boton-editar {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.boton-eliminar {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.acciones-tarjeta {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
