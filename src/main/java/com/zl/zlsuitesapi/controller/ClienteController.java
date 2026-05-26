@@ -17,6 +17,22 @@ import com.zl.zlsuitesapi.model.Cliente;
 import com.zl.zlsuitesapi.model.Reserva;
 import com.zl.zlsuitesapi.service.ClienteService;
 
+/**
+ * Controlador REST encargado de gestionar los {@link Cliente clientes} de la
+ * aplicación.
+ *
+ * Desde este controlador se pueden realizar operaciones CRUD para crear,
+ * buscar, actualizar y eliminar clientes.
+ *
+ * También permite consultar las {@link Reserva reservas} asociadas a un
+ * cliente.
+ *
+ * @author Cristian
+ * @since 1.0
+ * @version 1.0
+ * @see Cliente
+ * @see Reserva
+ */
 @RestController
 @RequestMapping("/api/v1/clientes")
 public class ClienteController {
@@ -24,13 +40,22 @@ public class ClienteController {
     @Autowired
     private ClienteService clienteService;
 
-    //Obtener todos los clientes
+    /**
+     * Obtiene todos los clientes registrados.
+     *
+     * @return lista con todos los {@link Cliente clientes}
+     */
     @GetMapping
     public List<Cliente> obtenerTodos() {
         return clienteService.obtenerTodos();
     }
 
-    //Obtener cliente especifica por id
+    /**
+     * Busca un cliente a partir de su identificador.
+     *
+     * @param id identificador del cliente
+     * @return cliente encontrado o respuesta {@code 404 NOT FOUND} si no existe
+     */
     @GetMapping("/{id}")
     public ResponseEntity<Cliente> obtenerPorId(@PathVariable Long id) {
         Cliente cliente = clienteService.obtenerPorId(id);
@@ -45,7 +70,12 @@ public class ClienteController {
         return respuesta;
     }
 
-    //Obtener reservas de un cliente
+    /**
+     * Obtiene las reservas asociadas a un cliente.
+     *
+     * @param id identificador del cliente
+     * @return lista de {@link Reserva reservas} del cliente
+     */
     @GetMapping("/{id}/reservas")
     public ResponseEntity<List<Reserva>> obtenerReservas(@PathVariable Long id) {
         List<Reserva> reservas = clienteService.obtenerReservas(id);
@@ -59,7 +89,12 @@ public class ClienteController {
         return respuesta;
     }
 
-    //Crear nuevo cliente
+    /**
+     * Guarda/Crea un nuevo cliente en la aplicación.
+     *
+     * @param cliente cliente que se quiere guardar
+     * @return cliente guardado
+     */
     @PostMapping
     public ResponseEntity<?> crearCliente(@RequestBody Cliente cliente) {
         ResponseEntity<?> respuesta;
@@ -73,7 +108,14 @@ public class ClienteController {
         return respuesta;
     }
 
-    // Actualizar cliente
+    /**
+     * Actualiza los datos de un cliente existente.
+     *
+     * @param id identificador del cliente
+     * @param cliente nuevos datos del cliente
+     * @return cliente actualizado o respuesta {@code 404 NOT FOUND} si no
+     * existe
+     */
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarCliente(@PathVariable Long id, @RequestBody Cliente cliente) {
         ResponseEntity<?> respuesta;
@@ -95,7 +137,12 @@ public class ClienteController {
         return respuesta;
     }
 
-    // Eliminar cliente
+    /**
+     * Elimina un cliente de la aplicación.
+     *
+     * @param id identificador del cliente que se quiere eliminar
+     * @return respuesta vacía si se elimina correctamente
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminarCliente(@PathVariable Long id) {
 
