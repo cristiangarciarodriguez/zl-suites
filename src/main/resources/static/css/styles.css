@@ -386,7 +386,7 @@ button:hover {
     flex: 1
 }
 
-.apartameanto-info h2 {
+.apartamento-info h2 {
     font-size: 42px;
     margin-bottom: 24px;
 }
@@ -470,11 +470,42 @@ button:hover {
 .checkbox-servicio {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .checkbox-servicio input {
     width: auto;
+}
+
+.form-detalle {
+    display: grid;
+    gap: 16px;
+}
+
+/* FORMULARIO NUEVA RESERVA */
+#form-reserva {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+#form-reserva .contenedor-servicios {
+    grid-column: span 3;
+    margin-top: 10px;
+}
+
+#form-reserva button {
+    width: fit-content;
+    margin-top: 10px;
+}
+
+#form-reserva .contenedor-servicios h4 {
+    margin-bottom: 14px;
+}
+
+#form-reserva .checkbox-servicio {
+    margin-bottom: 10px;
 }
 
 /* DETALLE RESERVA */
@@ -496,10 +527,7 @@ button:hover {
 }
 
 .lista-servicios li {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    padding: 12px 16px;
-    border-radius: 12px;
+    margin-bottom: 8px;
 }
 
 .detalle-reserva a {
@@ -512,6 +540,26 @@ button:hover {
     text-decoration: underline;
 }
 
+/* FORMULARIO DETALLE RESERVA */
+
+.form-detalle-reserva {
+    gap: 18px;
+}
+
+.form-detalle-reserva input {
+    max-width: 320px;
+}
+
+.form-detalle-reserva .contenedor-servicios {
+    margin: 40px 0;
+}
+
+.form-detalle-reserva .acciones-reserva {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
 /* SERVICIOS */
 .precio-servicio {
     display: inline-block;
@@ -520,7 +568,7 @@ button:hover {
     background: #f3f4f6;
     border-radius: 12px;
     font-size: 18px;
-    font-size: bold;
+    font-weight: bold;
 }
 
 .formulario-edicion-servicio {
