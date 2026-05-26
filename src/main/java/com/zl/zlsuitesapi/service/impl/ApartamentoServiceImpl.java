@@ -10,22 +10,55 @@ import com.zl.zlsuitesapi.model.Reserva;
 import com.zl.zlsuitesapi.repository.ApartamentoRepository;
 import com.zl.zlsuitesapi.service.ApartamentoService;
 
+/**
+ * Implementación del servicio de {@link Apartamento}.
+ *
+ * Esta clase contiene la lógica necesaria para gestionar apartamentos y sus
+ * {@link Reserva reservas} dentro de la aplicación.
+ *
+ * También controla operaciones como la búsqueda de apartamentos y la consulta
+ * de reservas asociadas.
+ *
+ * @author Cristian
+ * @since 1.0
+ * @version 1.0
+ * @see ApartamentoService
+ * @see Apartamento
+ * @see Reserva
+ */
 @Service
 public class ApartamentoServiceImpl implements ApartamentoService {
 
     @Autowired
     private ApartamentoRepository apartamentoRepository;
 
+    /**
+     * Obtiene todos los apartamentos registrados.
+     *
+     * @return lista con todos los {@link Apartamento apartamentos}
+     */
     @Override
     public List<Apartamento> obtenerTodos() {
         return apartamentoRepository.findAll();
     }
 
+    /**
+     * Busca un apartamento a partir de su identificador.
+     *
+     * @param id identificador del apartamento
+     * @return apartamento encontrado o {@code null} si no existe
+     */
     @Override
     public Apartamento obtenerPorId(Long id) {
         return apartamentoRepository.findById(id).orElse(null);
     }
 
+    /**
+     * Guarda un nuevo apartamento en la base de datos.
+     *
+     * @param apartamento apartamento que se quiere guardar
+     * @return apartamento guardado
+     */
     @Override
     public Apartamento guardarApartamento(Apartamento apartamento) {
 
@@ -38,6 +71,13 @@ public class ApartamentoServiceImpl implements ApartamentoService {
         return apartamentoRepository.save(apartamento);
     }
 
+    /**
+     * Actualiza los datos de un apartamento existente.
+     *
+     * @param id identificador del apartamento
+     * @param apartamento nuevos datos del apartamento
+     * @return apartamento actualizado o {@code null} si no existe
+     */
     @Override
     public Apartamento actualizarApartamento(Long id, Apartamento apartamento) {
         Apartamento apartamentoActualizado = obtenerPorId(id);
@@ -52,11 +92,24 @@ public class ApartamentoServiceImpl implements ApartamentoService {
         return apartamentoActualizado;
     }
 
+    /**
+     * Busca un apartamento a partir de su número.
+     *
+     * @param numero número del apartamento
+     * @return apartamento encontrado o {@code null} si no existe
+     */
     @Override
     public Apartamento obtenerPorNumero(Integer numero) {
         return apartamentoRepository.findByNumero(numero);
     }
 
+    /**
+     * Elimina un apartamento si no tiene {@link Reserva reservas} asociadas.
+     *
+     * @param id identificador del apartamento
+     * @throws IllegalArgumentException si el apartamento tiene reservas
+     * asociadas
+     */
     @Override
     public void eliminarApartamento(Long id) {
         Apartamento apartamento = obtenerPorId(id);
@@ -69,6 +122,13 @@ public class ApartamentoServiceImpl implements ApartamentoService {
         }
     }
 
+    /**
+     * Obtiene las reservas asociadas a un apartamento.
+     *
+     * @param id identificador del apartamento
+     * @return lista de {@link Reserva reservas} o {@code null} si el
+     * apartamento no existe
+     */
     @Override
     public List<Reserva> obtenerReservas(Long id) {
         Apartamento apartamento = obtenerPorId(id);

@@ -17,6 +17,22 @@ import com.zl.zlsuitesapi.model.Apartamento;
 import com.zl.zlsuitesapi.model.Reserva;
 import com.zl.zlsuitesapi.service.ApartamentoService;
 
+/**
+ * Controlador REST encargado de gestionar los {@link Apartamento apartamentos}
+ * de la aplicación.
+ *
+ * Desde este controlador se pueden crear, buscar, actualizar y eliminar
+ * apartamentos.
+ *
+ * También permite consultar las {@link Reserva reservas} asociadas a un
+ * apartamento.
+ *
+ * @author Cristian
+ * @since 1.0
+ * @version 1.0
+ * @see Apartamento
+ * @see Reserva
+ */
 @RestController
 @RequestMapping("/api/v1/apartamentos")
 public class ApartamentoController {
@@ -24,13 +40,23 @@ public class ApartamentoController {
     @Autowired
     private ApartamentoService apartamentoService;
 
-    //Obtener todos los apartamentos
+    /**
+     * Obtiene todos los apartamentos registrados.
+     *
+     * @return lista con todos los {@link Apartamento apartamentos}
+     */
     @GetMapping
     public List<Apartamento> obtenerTodos() {
         return apartamentoService.obtenerTodos();
     }
 
-    // Obtener apartamento por id
+    /**
+     * Busca un apartamento a partir de su identificador.
+     *
+     * @param id identificador del apartamento
+     * @return apartamento encontrado o respuesta {@code 404 NOT FOUND} si no
+     * existe
+     */
     @GetMapping("/{id}")
     public ResponseEntity<Apartamento> obtenerPorId(@PathVariable Long id) {
         Apartamento apartamento = apartamentoService.obtenerPorId(id);
@@ -45,7 +71,13 @@ public class ApartamentoController {
         return respuesta;
     }
 
-    // Obtener apartamento por numero
+    /**
+     * Busca un apartamento a partir de su número.
+     *
+     * @param numero número del apartamento
+     * @return apartamento encontrado o respuesta {@code 404 NOT FOUND} si no
+     * existe
+     */
     @GetMapping("/numero/{numero}")
     public ResponseEntity<Apartamento> obtenerPorNumero(@PathVariable Integer numero) {
         Apartamento apartamento = apartamentoService.obtenerPorNumero(numero);
@@ -60,7 +92,12 @@ public class ApartamentoController {
         return respuesta;
     }
 
-    // Crear nuevo apartamento
+    /**
+     * Guarda/Crea un nuevo apartamento en la aplicación.
+     *
+     * @param apartamento apartamento que se quiere guardar
+     * @return apartamento guardado
+     */
     @PostMapping
     public ResponseEntity<?> crearApartamento(@RequestBody Apartamento apartamento) {
 
@@ -75,7 +112,14 @@ public class ApartamentoController {
         return respuesta;
     }
 
-    // Actualizar apartamento
+    /**
+     * Actualiza los datos de un apartamento existente.
+     *
+     * @param id identificador del apartamento
+     * @param apartamento nuevos datos del apartamento
+     * @return apartamento actualizado o respuesta {@code 404 NOT FOUND} si no
+     * existe
+     */
     @PutMapping("/{id}")
     public ResponseEntity<Apartamento> actualizarCliente(@PathVariable Long id, @RequestBody Apartamento apartamento) {
 
@@ -91,7 +135,12 @@ public class ApartamentoController {
         return respuesta;
     }
 
-    //Obtener reservas de un apartamento
+    /**
+     * Obtiene las reservas asociadas a un apartamento.
+     *
+     * @param id identificador del apartamento
+     * @return lista de {@link Reserva reservas} del apartamento
+     */
     @GetMapping("/{id}/reservas")
     public ResponseEntity<List<Reserva>> obtenerReservas(@PathVariable Long id) {
         List<Reserva> reservas = apartamentoService.obtenerReservas(id);
@@ -105,16 +154,23 @@ public class ApartamentoController {
         return respuesta;
     }
 
-    // Eliminar apartamento
+    /**
+     * Elimina un apartamento de la aplicación.
+     *
+     * Si el apartamento tiene reservas asociadas, se devuelve una respuesta
+     * {@code 400 BAD REQUEST} con el mensaje de error correspondiente.
+     *
+     * @param id identificador del apartamento
+     * @return respuesta HTTP con el resultado de la operación
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminarApartamento(@PathVariable Long id) {
         Apartamento apartamento = apartamentoService.obtenerPorId(id);
         ResponseEntity<String> respuesta;
 
         if (apartamento != null) {
-            // Intento eliminar el apartamento.
-            // Si no se puede eliminar, recojo la excepción lanzada
-            // por el service y devuelvo el mensaje como respuesta HTTP.
+            // Si ocurre un error al eliminar,
+            // devuelvo el mensaje como respuesta HTTP.
             try {
                 apartamentoService.eliminarApartamento(id);
                 respuesta = ResponseEntity.ok("Apartamento eliminado con éxito");

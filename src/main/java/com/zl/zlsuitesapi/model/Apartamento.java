@@ -13,6 +13,19 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
+/**
+ * Representa un apartamento disponible dentro de la aplicación.
+ *
+ * Cada apartamento tiene un número identificador, una capacidad máxima de
+ * huéspedes y un precio por noche.
+ *
+ * Un apartamento puede tener múltiples {@link Reserva reservas} asociadas.
+ *
+ * @author Cristian
+ * @since 1.0
+ * @version 1.0
+ * @see Reserva
+ */
 @Entity
 @Table(name = "apartamentos")
 public class Apartamento {
@@ -37,6 +50,13 @@ public class Apartamento {
     public Apartamento() {
     }
 
+    /**
+     * Crea un nuevo apartamento con sus datos básicos.
+     *
+     * @param numero número identificador del apartamento
+     * @param capacidad capacidad máxima de huéspedes
+     * @param precioNoche precio por noche del apartamento
+     */
     public Apartamento(Integer numero, Integer capacidad, Double precioNoche) {
         this.numero = numero;
         this.capacidad = capacidad;
