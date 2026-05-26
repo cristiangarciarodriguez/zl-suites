@@ -57,25 +57,45 @@ document.addEventListener("DOMContentLoaded", async () => {
         <h3>Nueva reserva</h3>
         <form id="form-reserva">
 
+        <div class="campo-formulario">
+            <label for="cliente">Cliente</label>
+
             <select id="cliente">
                 <option value="">Selecciona un cliente</option>
                 ${opcionesClientes}
             </select>
+        </div>
+
+        <div class="campo-formulario">
+            <label for="apartamento">Apartamento</label>
 
             <select id="apartamento">
                 <option value="">Selecciona un apartamento</option>
                 ${opcionesApartamentos}
             </select>
+        </div>
 
+        <div class="campo-formulario">
+            <label for="fechaEntrada">Fecha de entrada</label>
             <input type="date" id="fechaEntrada">
-            <input type="date" id="fechaSalida">
-            <input type="number" id="numeroHuespedes" min="1" placeholder="Número de huéspedes" required>
-            <div class="contenedor-servicios">
-                <h4>Servicios extra</h4>
-                ${checkboxServicios}
-            </div>
+        </div>
 
-            <button type="submit">Guardar reserva</button>
+        <div class="campo-formulario">
+            <label for="fechaSalida">Fecha de salida</label>
+            <input type="date" id="fechaSalida">
+        </div>
+
+        <div class="campo-formulario">
+            <label for="numeroHuespedes">Número de huéspedes</label>
+            <input type="number" id="numeroHuespedes" min="1" placeholder="Número de huéspedes">
+        </div>
+            
+        <div class="contenedor-servicios">
+            <h4>Servicios extra</h4>
+            ${checkboxServicios}
+        </div>
+
+        <button type="submit">Guardar reserva</button>
 
         </form>
     </section>

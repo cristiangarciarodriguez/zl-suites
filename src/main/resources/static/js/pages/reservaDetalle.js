@@ -103,27 +103,39 @@ document.addEventListener("DOMContentLoaded", async () => {
             <p><strong>Precio total:</strong> ${reserva.precioTotal} €</p>
         </div>
 
-        <h4>Servicios contratados</h4>
+        <h4>Servicios contratados:</h4>
 
         <ul class="lista-servicios">
             ${htmlServiciosContratados}
         </ul>
     </section>
 
-    <section class="formulario">
+    <section class="formulario form-detalle-reserva">
         <h3>Editar reserva</h3>
 
-        <input type="date" id="fechaEntrada" value="${reserva.fechaEntrada}">
-        <input type="date" id="fechaSalida" value="${reserva.fechaSalida}">
-        <input type="number" id="numeroHuespedes" value="${reserva.numeroHuespedes}" min="1">
+        <div class="campo-formulario">
+            <label for="fechaEntrada">Fecha de entrada</label>
+            <input type="date" id="fechaEntrada" value="${reserva.fechaEntrada}">
+        </div>
+
+        <div class="campo-formulario">
+            <label for="fechaSalida">Fecha de salida</label>
+            <input type="date"id="fechaSalida" value="${reserva.fechaSalida}">
+        </div>
+
+        <div class="campo-formulario">
+            <label for="numeroHuespedes">Número de huéspedes</label>
+            <input type="number" id="numeroHuespedes" value="${reserva.numeroHuespedes}" min="1">
+        </div>
 
         <div class="contenedor-servicios">
             <h4>Modificar servicios extra</h4>
             ${checkboxServicios}
         </div>
-
-        <button id="boton-guardar">Guardar cambios</button>
-        <button id="boton-eliminar">Eliminar reserva</button>
+        <div class="acciones-reserva">
+            <button id="boton-guardar">Guardar cambios</button>
+            <button id="boton-eliminar">Eliminar reserva</button>
+        </div>
     </section>
 `;
 

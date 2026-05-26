@@ -45,11 +45,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                         <span>Precio por noche</span>
                         <strong>${apartamento.precioNoche} €</strong>
                     </div>
-
-                    <div class="resumen-card">
-                        <span>Estado</span>
-                        <strong class="estado-disponible">Disponible</strong>
-                    </div>
                 </div>
             </div>
         </div>
