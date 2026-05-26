@@ -13,9 +13,23 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.zl.zlsuitesapi.model.Reserva;
 import com.zl.zlsuitesapi.model.ServicioExtra;
 import com.zl.zlsuitesapi.service.ServicioExtraService;
 
+/**
+ * Controlador REST encargado de gestionar los
+ * {@link ServicioExtra servicios extra} de la aplicación.
+ *
+ * Desde este controlador se pueden crear, buscar, actualizar y eliminar
+ * servicios extra asociados a las {@link Reserva reservas}.
+ *
+ * @author Cristian
+ * @since 1.0
+ * @version 1.0
+ * @see ServicioExtra
+ * @see Reserva
+ */
 @RestController
 @RequestMapping("/api/v1/servicios")
 public class ServicioExtraController {
@@ -23,13 +37,23 @@ public class ServicioExtraController {
     @Autowired
     private ServicioExtraService servicioExtraService;
 
-    //Obtener todos los servicios extra
+    /**
+     * Obtiene todos los servicios extra registrados.
+     *
+     * @return lista con todos los {@link ServicioExtra servicios extra}
+     */
     @GetMapping
     public List<ServicioExtra> obtenerTodos() {
         return servicioExtraService.obtenerTodos();
     }
 
-    //Obtener servico especifico por id
+    /**
+     * Busca un servicio extra a partir de su identificador.
+     *
+     * @param id identificador del servicio extra
+     * @return servicio encontrado o respuesta {@code 404 NOT FOUND} si no
+     * existe
+     */
     @GetMapping("/{id}")
     public ResponseEntity<ServicioExtra> obtenerPorId(@PathVariable Long id) {
         ServicioExtra servicio = servicioExtraService.obtenerPorId(id);
@@ -44,13 +68,25 @@ public class ServicioExtraController {
         return respuesta;
     }
 
-    //Crear nuevo servicio
+    /**
+     * Guarda/Crea un nuevo servicio extra en la aplicación.
+     *
+     * @param servicio servicio extra que se quiere guardar
+     * @return servicio guardado
+     */
     @PostMapping
     public ServicioExtra crearServicio(@RequestBody ServicioExtra servicio) {
         return servicioExtraService.guardarServicio(servicio);
     }
 
-    // Actualizar cliente
+    /**
+     * Actualiza los datos de un servicio extra existente.
+     *
+     * @param id identificador del servicio extra
+     * @param servicio nuevos datos del servicio
+     * @return servicio actualizado o respuesta {@code 404 NOT FOUND} si no
+     * existe
+     */
     @PutMapping("/{id}")
     public ResponseEntity<ServicioExtra> actualizarServicio(@PathVariable Long id, @RequestBody ServicioExtra servicio) {
 
@@ -66,7 +102,12 @@ public class ServicioExtraController {
         return respuesta;
     }
 
-    // Eliminar cliente
+    /**
+     * Elimina un servicio extra de la aplicación.
+     *
+     * @param id identificador del servicio extra
+     * @return respuesta vacía si la eliminación se realiza correctamente
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminarServicio(@PathVariable Long id) {
 

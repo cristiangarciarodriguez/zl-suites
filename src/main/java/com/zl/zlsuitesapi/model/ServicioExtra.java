@@ -7,6 +7,17 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/**
+ * Representa un servicio extra que puede añadirse a una {@link Reserva}.
+ *
+ * Cada servicio dispone de un nombre y un precio adicional que se suma al coste
+ * total de la reserva.
+ *
+ * @author Cristian
+ * @since 1.0
+ * @version 1.0
+ * @see Reserva
+ */
 @Entity
 @Table(name = "servicios")
 public class ServicioExtra {
@@ -24,6 +35,12 @@ public class ServicioExtra {
     public ServicioExtra() {
     }
 
+    /**
+     * Crea un nuevo servicio extra con sus datos básicos.
+     *
+     * @param nombre nombre del servicio
+     * @param precio precio adicional del servicio
+     */
     public ServicioExtra(String nombre, Double precio) {
         this.nombre = nombre;
         this.precio = precio;
