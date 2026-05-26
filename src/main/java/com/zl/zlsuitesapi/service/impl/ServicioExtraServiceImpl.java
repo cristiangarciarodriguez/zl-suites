@@ -32,7 +32,7 @@ public class ServicioExtraServiceImpl implements ServicioExtraService {
     }
 
     @Override
-    public ServicioExtra actulizarServicio(Long id, ServicioExtra servicio) {
+    public ServicioExtra actualizarServicio(Long id, ServicioExtra servicio) {
         ServicioExtra servicioActualizado = obtenerPorId(id);
 
         if (servicioActualizado != null) {

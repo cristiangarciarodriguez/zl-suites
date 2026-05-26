@@ -12,7 +12,7 @@ public interface ServicioExtraService {
 
     ServicioExtra guardarServicio(ServicioExtra servicioExtra);
 
-    ServicioExtra actulizarServicio(Long id, ServicioExtra servicio);
+    ServicioExtra actualizarServicio(Long id, ServicioExtra servicio);
 
     void eliminarServicio(Long id);
 }

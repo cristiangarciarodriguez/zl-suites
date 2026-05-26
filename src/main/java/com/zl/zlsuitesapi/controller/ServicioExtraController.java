@@ -54,7 +54,7 @@ public class ServicioExtraController {
     @PutMapping("/{id}")
     public ResponseEntity<ServicioExtra> actualizarServicio(@PathVariable Long id, @RequestBody ServicioExtra servicio) {
 
-        ServicioExtra servicioActualizado = servicioExtraService.actulizarServicio(id, servicio);
+        ServicioExtra servicioActualizado = servicioExtraService.actualizarServicio(id, servicio);
 
         ResponseEntity<ServicioExtra> respuesta;
 
