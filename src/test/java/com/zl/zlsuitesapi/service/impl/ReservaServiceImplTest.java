@@ -145,18 +145,19 @@ public class ReservaServiceImplTest {
     @DisplayName("Comprobar disponibilidad devuelve false si las fechas se solapan")
     void comprobarDisponibilidadDevuelveFalseSiFechasSeSolapan() {
 
-        reservaService.guardarReserva(reserva);
+        Reserva guardada = reservaService.guardarReserva(reserva);
+        Apartamento apartamentoConReservas = apartamentoService.obtenerPorId(apartamento.getId());
+        apartamentoConReservas.getReservas().add(guardada);
         Reserva reservaSolapada = new Reserva();
 
         reservaSolapada.setCliente(cliente);
-        reservaSolapada.setApartamento(apartamento);
+        reservaSolapada.setApartamento(apartamentoConReservas);
         reservaSolapada.setFechaEntrada(LocalDate.now().plusDays(3));
         reservaSolapada.setFechaSalida(LocalDate.now().plusDays(6));
         reservaSolapada.setNumeroHuespedes(2);
         reservaSolapada.setServicios(new ArrayList<>());
 
         boolean disponible = reservaService.comprobarDisponibilidad(reservaSolapada, null);
-
         assertFalse(disponible);
     }
 
