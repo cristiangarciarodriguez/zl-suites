@@ -18,7 +18,6 @@ import com.zl.zlsuitesapi.service.ApartamentoService;
 import jakarta.transaction.Transactional;
 
 @SpringBootTest
-
 @Transactional
 public class ApartamentoServiceImplTest {
 

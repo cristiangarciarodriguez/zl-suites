@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     <section class="hero">
         <h3>Lista de clientes</h3>
-        <input type="text" id="buscador-clientes" placeholder="Filtrar clientes">
+        <input type="text" id="buscador-clientes" placeholder="Buscar por nombre / mail / teléfono">
     </section>
 
     <section id="contenedor-clientes" class="contenedor-tarjetas">

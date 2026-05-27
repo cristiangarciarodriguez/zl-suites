@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     <article class="tarjeta">
 
         <h3>${servicio.nombre}</h3>
-        <p>Precio: ${servicio.precio} €</p>
+        <p class="precio-servicio">Precio: ${servicio.precio} €</p>
 
         <div class="acciones-tarjeta">
             <button class="boton-editar" data-id="${servicio.id}">
@@ -90,7 +90,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 await ServicioExtraAPI.eliminar(id);
                 location.reload();
             } catch (error) {
-                //Falta controla el error en el serviceImpl
                 alert(error.message)
             }
         })
