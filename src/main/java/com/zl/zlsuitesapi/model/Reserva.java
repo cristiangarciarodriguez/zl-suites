@@ -15,6 +15,22 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Representa una reserva realizada dentro de la aplicación.
+ *
+ * Cada reserva está asociada a un {@link Cliente}, un {@link Apartamento} y
+ * puede incluir varios {@link ServicioExtra servicios extra}.
+ *
+ * La reserva almacena las fechas de entrada y salida, el número de huéspedes y
+ * el precio total de la estancia.
+ *
+ * @author Cristian
+ * @since 1.0
+ * @version 1.0
+ * @see Cliente
+ * @see Apartamento
+ * @see ServicioExtra
+ */
 @Entity
 @Table(name = "reservas")
 public class Reserva {
@@ -54,6 +70,17 @@ public class Reserva {
     public Reserva() {
     }
 
+    /**
+     * Crea una nueva reserva con todos sus datos.
+     *
+     * @param fechaEntrada fecha de entrada de la reserva
+     * @param fechaSalida fecha de salida de la reserva
+     * @param numeroHuespedes número de huéspedes
+     * @param precioTotal precio total de la reserva
+     * @param cliente cliente asociado a la reserva
+     * @param apartamento apartamento reservado
+     * @param servicios servicios extra asociados
+     */
     public Reserva(LocalDate fechaEntrada, LocalDate fechaSalida, Integer numeroHuespedes, Double precioTotal,
             Cliente cliente, Apartamento apartamento) {
         this.fechaEntrada = fechaEntrada;

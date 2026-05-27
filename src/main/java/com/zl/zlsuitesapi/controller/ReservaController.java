@@ -13,9 +13,27 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.zl.zlsuitesapi.model.Apartamento;
+import com.zl.zlsuitesapi.model.Cliente;
 import com.zl.zlsuitesapi.model.Reserva;
+import com.zl.zlsuitesapi.model.ServicioExtra;
 import com.zl.zlsuitesapi.service.ReservaService;
 
+/**
+ * Controlador REST encargado de gestionar las {@link Reserva reservas} de la
+ * aplicación.
+ *
+ * Desde este controlador se pueden crear, buscar, actualizar y eliminar
+ * reservas, además de consultar reservas por cliente o apartamento.
+ *
+ * @author Cristian
+ * @since 1.0
+ * @version 1.0
+ * @see Reserva
+ * @see Cliente
+ * @see Apartamento
+ * @see ServicioExtra
+ */
 @RestController
 @RequestMapping("/api/v1/reservas")
 public class ReservaController {
@@ -23,13 +41,22 @@ public class ReservaController {
     @Autowired
     private ReservaService reservaService;
 
-    //Obtener todas las reservas
+    /**
+     * Obtiene todas las reservas registradas.
+     *
+     * @return lista con todas las {@link Reserva reservas}
+     */
     @GetMapping
     public List<Reserva> obtenerTodas() {
         return reservaService.obtenerTodas();
     }
 
-    //Obtener reserva por id
+    /**
+     * Busca una reserva a partir de su identificador.
+     *
+     * @param id identificador de la reserva
+     * @return reserva encontrada o respuesta {@code 404 NOT FOUND} si no existe
+     */
     @GetMapping("/{id}")
     public ResponseEntity<Reserva> obtenerPorId(@PathVariable Long id) {
         Reserva reserva = reservaService.obtenerPorId(id);
@@ -72,7 +99,13 @@ public class ReservaController {
         return respuesta;
     }
 
-    // Crear reserva
+    /**
+     * Guarda una nueva reserva en la aplicación.
+     *
+     * @param reserva reserva que se quiere guardar
+     * @return reserva guardada o respuesta {@code 400 BAD REQUEST} si los datos
+     * son inválidos
+     */
     @PostMapping
     public ResponseEntity<?> crearReserva(@RequestBody Reserva reserva) {
         ResponseEntity<?> respuesta;
@@ -86,7 +119,14 @@ public class ReservaController {
         return respuesta;
     }
 
-    // Actualizar reserva
+    /**
+     * Actualiza los datos de una reserva existente.
+     *
+     * @param id identificador de la reserva
+     * @param reserva nuevos datos de la reserva
+     * @return reserva actualizada o respuesta {@code 404 NOT FOUND} si no
+     * existe
+     */
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarReserva(@PathVariable Long id, @RequestBody Reserva reserva) {
         ResponseEntity<?> respuesta;
@@ -104,7 +144,12 @@ public class ReservaController {
         return respuesta;
     }
 
-    //Eliminar reserva
+    /**
+     * Elimina una reserva de la aplicación.
+     *
+     * @param id identificador de la reserva
+     * @return respuesta vacía si la eliminación se realiza correctamente
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminarReserva(@PathVariable Long id) {
         Reserva reserva = reservaService.obtenerPorId(id);

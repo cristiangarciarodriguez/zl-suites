@@ -4,6 +4,21 @@ import java.util.List;
 
 import com.zl.zlsuitesapi.model.Reserva;
 
+/**
+ * Servicio encargado de gestionar las {@link Reserva reservas} de la
+ * aplicación.
+ *
+ * Desde aquí se pueden crear, buscar, actualizar y eliminar reservas, además de
+ * comprobar disponibilidad y calcular precios de estancia.
+ *
+ * @author Cristian
+ * @since 1.0
+ * @version 1.0
+ * @see Reserva
+ * @see Cliente
+ * @see Apartamento
+ * @see ServicioExtra
+ */
 public interface ReservaService {
 
     List<Reserva> obtenerTodas();
