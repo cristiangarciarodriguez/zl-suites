@@ -281,6 +281,14 @@ mvn test
 ```
 
 ---
+# Documentación JavaDoc
+
+La documentación JavaDoc generada del proyecto se encuentra en:
+
+```text
+
+docs/apidocs/index.html
+```
 
 # Capturas del proyecto
 

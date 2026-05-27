@@ -2,7 +2,10 @@ package com.zl.zlsuitesapi.service;
 
 import java.util.List;
 
+import com.zl.zlsuitesapi.model.Apartamento;
+import com.zl.zlsuitesapi.model.Cliente;
 import com.zl.zlsuitesapi.model.Reserva;
+import com.zl.zlsuitesapi.model.ServicioExtra;
 
 /**
  * Servicio encargado de gestionar las {@link Reserva reservas} de la

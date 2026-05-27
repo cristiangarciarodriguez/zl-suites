@@ -56,7 +56,7 @@ public class ServicioExtraServiceImpl implements ServicioExtraService {
     /**
      * Guarda un nuevo servicio extra en la base de datos.
      *
-     * @param servicio servicio extra que se quiere guardar
+     * @param servicioExtra servicio extra que se quiere guardar
      * @return servicio guardado
      */
     @Override

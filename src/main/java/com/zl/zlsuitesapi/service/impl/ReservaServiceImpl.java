@@ -244,7 +244,7 @@ public class ReservaServiceImpl implements ReservaService {
     /**
      * Obtiene las reservas asociadas a un cliente.
      *
-     * @param idCliente identificador del cliente
+     * @param clienteId identificador del cliente
      * @return lista de {@link Reserva reservas} del cliente
      */
     @Override

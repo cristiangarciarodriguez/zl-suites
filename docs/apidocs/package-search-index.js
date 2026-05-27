@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"com.zl.zlsuitesapi"},{"l":"com.zl.zlsuitesapi.config"},{"l":"com.zl.zlsuitesapi.controller"},{"l":"com.zl.zlsuitesapi.model"},{"l":"com.zl.zlsuitesapi.repository"},{"l":"com.zl.zlsuitesapi.service"},{"l":"com.zl.zlsuitesapi.service.impl"},{"l":"com.zl.zlsuitesapi.util"}];updateSearchResults();

@@ -79,7 +79,6 @@ public class Reserva {
      * @param precioTotal precio total de la reserva
      * @param cliente cliente asociado a la reserva
      * @param apartamento apartamento reservado
-     * @param servicios servicios extra asociados
      */
     public Reserva(LocalDate fechaEntrada, LocalDate fechaSalida, Integer numeroHuespedes, Double precioTotal,
             Cliente cliente, Apartamento apartamento) {
