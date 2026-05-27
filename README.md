@@ -262,6 +262,32 @@ POST   /servicios
 PUT    /servicios/{id}
 DELETE /servicios/{id}
 ```
+---
+
+# Documentación de la API (Swagger)
+
+El proyecto incluye documentación interactiva de la API REST utilizando Swagger/OpenAPI.
+
+Una vez iniciada la aplicación, se puede acceder desde el navegador en:
+
+```text
+http://localhost:8080/swagger-ui/index.html
+```
+
+Desde Swagger es posible:
+
+- Consultar todos los endpoints disponibles.
+- Ver los parámetros y respuestas de cada ruta.
+- Probar peticiones directamente desde el navegador.
+- Comprobar los códigos de estado HTTP.
+
+# Documentación JavaDoc
+
+La documentación JavaDoc generada del proyecto se encuentra en:
+
+```text
+docs/apidocs/index.html
+```
 
 ---
 
@@ -279,16 +305,7 @@ El proyecto incluye tests unitarios realizados con JUnit 5 para todos los servic
 ```bash
 mvn test
 ```
-
 ---
-# Documentación JavaDoc
-
-La documentación JavaDoc generada del proyecto se encuentra en:
-
-```text
-
-docs/apidocs/index.html
-```
 
 # Capturas del proyecto
 
