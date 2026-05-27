@@ -1,1 +1,363 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/buS8y_oD)
+# ZL Suites
+
+## Descripción del proyecto
+
+ZL Suites es una aplicación para gestionar apartamentos turísticos.
+
+La idea del proyecto es simular una pequeña plataforma de reservas, donde se puedan administrar clientes, apartamentos, reservas y servicios extra desde una API REST y también desde una interfaz web.
+
+Con la aplicación se puede:
+
+- Registrar y modificar clientes.
+- Crear y gestionar apartamentos.
+- Crear, editar y eliminar reservas.
+- Añadir servicios extra a una reserva.
+- Calcular automáticamente el precio total de una reserva.
+- Comprobar si un apartamento está disponible en unas fechas concretas.
+- Validar datos importantes antes de guardarlos.
+
+El proyecto está organizado siguiendo una estructura por capas:
+
+- Controller
+- Service
+- Repository
+- Model
+
+El backend está desarrollado con Java y Spring Boot.  
+
+El frontend está hecho con HTML, CSS y JavaScript, consumiendo los datos de la API REST.
+
+También se han añadido tests unitarios con JUnit 5 para comprobar el funcionamiento de los servicios principales.
+
+Este proyecto ha sido realizado como proyecto final de 1º DAW.
+
+---
+
+# Tecnologías utilizadas
+
+## Backend
+
+- Java 25
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- Maven
+- H2 Database
+- JUnit 5
+
+## Frontend
+
+- HTML5
+- CSS
+- JavaScript
+
+## Herramientas
+
+- VS Code
+- Git & GitHub
+- Postman
+- Draw.io
+
+---
+
+# Funcionalidades principales
+
+## Gestión de clientes
+
+- Crear clientes
+- Editar clientes
+- Eliminar clientes
+- Consultar reservas de un cliente
+
+## Gestión de apartamentos
+
+- Crear apartamentos
+- Editar apartamentos
+- Eliminar apartamentos
+- Consultar reservas de un apartamento
+
+## Gestión de reservas
+
+- Crear reservas
+- Validar disponibilidad
+- Calcular precio total automáticamente
+- Asociar servicios extra
+- Editar reservas
+- Eliminar reservas
+
+## Gestión de servicios extra
+
+- Crear servicios
+- Editar servicios
+- Eliminar servicios
+
+---
+
+# Estructura del proyecto
+
+```text
+src
+├── main
+│   ├── java
+│   │   └── com
+│   │       └── zl
+│   │           └── zlsuitesapi
+│   │               ├── config
+│   │               ├── controller
+│   │               ├── model
+│   │               ├── repository
+│   │               ├── service
+│   │               │   └── impl
+│   │               ├── util
+│   │               └── ZlSuitesApiApplication.java
+│   │
+│   └── resources
+│       ├── application.properties
+│       ├── static
+│       │   ├── css
+│       │   ├── js
+│       │   │   ├── api
+│       │   │   ├── components
+│       │   │   ├── pages
+│       │   │   └── utils
+│       │   ├── apartamentoDetalle.html
+│       │   ├── apartamentos.html
+│       │   ├── clienteDetalle.html
+│       │   ├── clientes.html
+│       │   ├── reservaDetalle.html
+│       │   ├── reservas.html
+│       │   ├── servicios.html
+│       │   └── index.html
+│       │
+│       └── templates
+│
+└── test
+    └── java
+        └── com
+            └── zl
+                └── zlsuitesapi
+                    └── service
+                        └── impl
+```
+
+---
+
+# Requisitos del sistema
+
+Para ejecutar el proyecto es necesario tener instalado:
+
+- Java 25 o superior
+- Maven
+- Git
+
+---
+
+# Instalación y ejecución
+
+## 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/STEMgranada-1DAW-2526/3t-proyecto-final-garciarodriguezcristian.git
+```
+
+## 2. Entrar en la carpeta del proyecto
+
+```bash
+cd 3t-proyecto-final-garciarodriguezcristian
+```
+
+## 3. Ejecutar la aplicación
+
+```bash
+mvn spring-boot:run
+```
+
+La aplicación arrancará en:
+
+```text
+http://localhost:8080
+```
+
+---
+
+# Acceso al frontend
+
+Abrir en el navegador:
+
+```text
+http://localhost:8080/index.html
+```
+
+---
+
+# Consola H2
+
+Acceso:
+
+```text
+http://localhost:8080/h2-console
+```
+
+## Configuración H2
+
+### JDBC URL
+
+```text
+jdbc:h2:mem:zlsuitesdb
+```
+
+### Usuario
+
+```text
+sa
+```
+
+### Contraseña
+
+```text
+(Dejar vacía)
+```
+
+---
+
+# Rutas principales de la API
+
+## Clientes
+
+```text
+GET    /clientes
+GET    /clientes/{id}
+POST   /clientes
+PUT    /clientes/{id}
+DELETE /clientes/{id}
+```
+
+## Apartamentos
+
+```text
+GET    /apartamentos
+GET    /apartamentos/{id}
+GET    /apartamentos/numero/{numero}
+POST   /apartamentos
+PUT    /apartamentos/{id}
+DELETE /apartamentos/{id}
+```
+
+## Reservas
+
+```text
+GET    /reservas
+GET    /reservas/{id}
+POST   /reservas
+PUT    /reservas/{id}
+DELETE /reservas/{id}
+```
+
+## Servicios extra
+
+```text
+GET    /servicios
+GET    /servicios/{id}
+POST   /servicios
+PUT    /servicios/{id}
+DELETE /servicios/{id}
+```
+
+---
+
+# Tests unitarios
+
+El proyecto incluye tests unitarios realizados con JUnit 5 para todos los servicios de la aplicación:
+
+- ClienteServiceImplTest
+- ApartamentoServiceImplTest
+- ReservaServiceImplTest
+- ServicioExtraServiceImplTest
+
+## Ejecutar tests
+
+```bash
+mvn test
+```
+
+---
+
+# Capturas del proyecto
+
+## Frontend
+
+### Página principal
+
+![Página principal](documents/img/index.png)
+
+---
+
+### Gestión de clientes
+
+![Clientes](documents/img/clientes.png)
+![Cliente detalle](documents/img/clienteDetalle.png)
+
+---
+
+### Gestión de apartamentos
+
+![Apartamentos](documents/img/apartamentos.png)
+![Apartamento detalle](documents/img/apartamentoDetalle.png)
+
+---
+
+### Gestión de reservas
+
+![Reservas](documents/img/reservas.png)
+![Reserva detalle](documents/img/reservaDetalle.png)
+
+---
+
+### Gestión de servicios extra
+
+![Servicios](documents/img/servicios.png)
+
+---
+
+# Tests unitarios ejecutados correctamente
+
+![Tests](documents/img/tests.png)
+
+---
+
+# Diagrama UML
+
+El proyecto incluye un diagrama UML con:
+
+- entidades
+- relaciones
+- multiplicidades
+- métodos principales
+
+![UML](documents/uml/UML_ZL_SUITES.png)
+
+---
+
+# Validaciones implementadas
+
+## Clientes
+
+- Email único
+- Teléfono único
+
+## Reservas
+
+- Comprobación de disponibilidad
+- Validación de fechas
+- Validación de capacidad máxima
+- Cálculo automático del precio total
+
+---
+
+# Autor
+
+Cristian García Rodríguez
+
+Proyecto final — 1º DAW
+
+Curso 2025/2026
