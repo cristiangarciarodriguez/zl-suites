@@ -61,6 +61,7 @@ public class ServicioExtraServiceImpl implements ServicioExtraService {
      */
     @Override
     public ServicioExtra guardarServicio(ServicioExtra servicioExtra) {
+        validarDatosBasicos(servicioExtra);
         return servicioExtraRepository.save(servicioExtra);
     }
 
@@ -74,6 +75,7 @@ public class ServicioExtraServiceImpl implements ServicioExtraService {
     @Override
     public ServicioExtra actualizarServicio(Long id, ServicioExtra servicio) {
         ServicioExtra servicioActualizado = obtenerPorId(id);
+        validarDatosBasicos(servicio);
 
         if (servicioActualizado != null) {
             servicioActualizado.setNombre(servicio.getNombre());
@@ -92,5 +94,16 @@ public class ServicioExtraServiceImpl implements ServicioExtraService {
     @Override
     public void eliminarServicio(Long id) {
         servicioExtraRepository.deleteById(id);
+    }
+
+    private void validarDatosBasicos(ServicioExtra servicio) {
+
+        if (servicio.getNombre() == null || servicio.getNombre().isBlank()) {
+            throw new IllegalArgumentException("El nombre del servicio es obligatorio");
+        }
+
+        if (servicio.getPrecio() == null || servicio.getPrecio() <= 0) {
+            throw new IllegalArgumentException("El precio del servicio debe ser mayor que 0");
+        }
     }
 }

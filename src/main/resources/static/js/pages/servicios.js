@@ -117,9 +117,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                 "nombre": tarjetaServicioSeleccionado.querySelector(".input-servicio-nombre").value,
                 "precio": tarjetaServicioSeleccionado.querySelector(".input-servicio-precio").value
             }
-
-            await ServicioExtraAPI.actualizar(servicio, idServicio)
-            location.reload()
+            try {
+                await ServicioExtraAPI.actualizar(servicio, idServicio)
+                location.reload()
+            } catch (error) {
+                alert(error.message)
+            }
         })
     }
 })

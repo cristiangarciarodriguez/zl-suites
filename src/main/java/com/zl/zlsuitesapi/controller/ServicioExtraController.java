@@ -75,8 +75,16 @@ public class ServicioExtraController {
      * @return servicio guardado
      */
     @PostMapping
-    public ServicioExtra crearServicio(@RequestBody ServicioExtra servicio) {
-        return servicioExtraService.guardarServicio(servicio);
+    public ResponseEntity<?> crearServicio(@RequestBody ServicioExtra servicio) {
+        ResponseEntity<?> respuesta;
+        try {
+            servicio = servicioExtraService.guardarServicio(servicio);
+            respuesta = ResponseEntity.ok(servicio);
+
+        } catch (IllegalArgumentException e) {
+            respuesta = ResponseEntity.badRequest().body(e.getMessage());
+        }
+        return respuesta;
     }
 
     /**
@@ -88,16 +96,17 @@ public class ServicioExtraController {
      * existe
      */
     @PutMapping("/{id}")
-    public ResponseEntity<ServicioExtra> actualizarServicio(@PathVariable Long id, @RequestBody ServicioExtra servicio) {
-
-        ServicioExtra servicioActualizado = servicioExtraService.actualizarServicio(id, servicio);
-
-        ResponseEntity<ServicioExtra> respuesta;
-
-        if (servicioActualizado != null) {
-            respuesta = ResponseEntity.ok(servicioActualizado);
-        } else {
-            respuesta = ResponseEntity.notFound().build();
+    public ResponseEntity<?> actualizarServicio(@PathVariable Long id, @RequestBody ServicioExtra servicio) {
+        ResponseEntity<?> respuesta;
+        try {
+            ServicioExtra servicioActualizado = servicioExtraService.actualizarServicio(id, servicio);
+            if (servicioActualizado != null) {
+                respuesta = ResponseEntity.ok(servicioActualizado);
+            } else {
+                respuesta = ResponseEntity.notFound().build();
+            }
+        } catch (IllegalArgumentException e) {
+            respuesta = ResponseEntity.badRequest().body(e.getMessage());
         }
         return respuesta;
     }
