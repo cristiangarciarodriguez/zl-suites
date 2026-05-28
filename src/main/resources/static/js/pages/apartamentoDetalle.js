@@ -91,8 +91,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             "capacidad": document.getElementById("capacidad").value,
             "precioNoche": document.getElementById("precioNoche").value
         }
+        try {
+            await ApartamentoAPI.actualizar(apartamento, idApartamento)
+            window.location.href = "apartamentos.html";
+        } catch (error) {
+            alert(error.message)
+        }
 
-        await ApartamentoAPI.actualizar(apartamento, idApartamento)
-        window.location.href = "apartamentos.html";
     })
 })

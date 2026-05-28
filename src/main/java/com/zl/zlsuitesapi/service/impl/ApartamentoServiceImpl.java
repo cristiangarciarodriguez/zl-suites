@@ -62,11 +62,8 @@ public class ApartamentoServiceImpl implements ApartamentoService {
     @Override
     public Apartamento guardarApartamento(Apartamento apartamento) {
 
-        Apartamento apartamentoEncontrado = apartamentoRepository.findByNumero(apartamento.getNumero());
-
-        if (apartamentoEncontrado != null) {
-            throw new IllegalArgumentException("Ya existe un apartamento con ese número");
-        }
+        validarDatosBasicos(apartamento);
+        validarNumeroUnico(apartamento, null);
 
         return apartamentoRepository.save(apartamento);
     }
@@ -81,6 +78,9 @@ public class ApartamentoServiceImpl implements ApartamentoService {
     @Override
     public Apartamento actualizarApartamento(Long id, Apartamento apartamento) {
         Apartamento apartamentoActualizado = obtenerPorId(id);
+
+        validarDatosBasicos(apartamento);
+        validarNumeroUnico(apartamento, id);
 
         if (apartamentoActualizado != null) {
             apartamentoActualizado.setNumero(apartamento.getNumero());
@@ -141,4 +141,27 @@ public class ApartamentoServiceImpl implements ApartamentoService {
         return reservas;
     }
 
+    private void validarDatosBasicos(Apartamento apartamento) {
+
+        if (apartamento.getNumero() == null) {
+            throw new IllegalArgumentException("El número del apartamento es obligatorio");
+        }
+        if (apartamento.getCapacidad() == null || apartamento.getCapacidad() <= 0) {
+            throw new IllegalArgumentException("La capacidad debe ser mayor que 0");
+        }
+        if (apartamento.getPrecioNoche() == null || apartamento.getPrecioNoche() <= 0) {
+            throw new IllegalArgumentException("El precio por noche debe ser mayor que 0");
+        }
+    }
+
+    private void validarNumeroUnico(Apartamento apartamento, Long idApartamentoActual) {
+
+        Apartamento apartamentoEncontrado = apartamentoRepository.findByNumero(apartamento.getNumero());
+
+        if (apartamentoEncontrado != null) {
+            if (idApartamentoActual == null || !apartamentoEncontrado.getId().equals(idApartamentoActual)) {
+                throw new IllegalArgumentException("Ya existe un apartamento con ese número");
+            }
+        }
+    }
 }

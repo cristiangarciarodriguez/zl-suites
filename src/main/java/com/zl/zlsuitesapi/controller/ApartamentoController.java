@@ -121,16 +121,17 @@ public class ApartamentoController {
      * existe
      */
     @PutMapping("/{id}")
-    public ResponseEntity<Apartamento> actualizarCliente(@PathVariable Long id, @RequestBody Apartamento apartamento) {
-
-        Apartamento apartamentoActualizado = apartamentoService.actualizarApartamento(id, apartamento);
-
-        ResponseEntity<Apartamento> respuesta;
-
-        if (apartamentoActualizado != null) {
-            respuesta = ResponseEntity.ok(apartamentoActualizado);
-        } else {
-            respuesta = ResponseEntity.notFound().build();
+    public ResponseEntity<?> actualizarApartamento(@PathVariable Long id, @RequestBody Apartamento apartamento) {
+        ResponseEntity<?> respuesta;
+        try {
+            Apartamento apartamentoActualizado = apartamentoService.actualizarApartamento(id, apartamento);
+            if (apartamentoActualizado != null) {
+                respuesta = ResponseEntity.ok(apartamentoActualizado);
+            } else {
+                respuesta = ResponseEntity.notFound().build();
+            }
+        } catch (IllegalArgumentException e) {
+            respuesta = ResponseEntity.badRequest().body(e.getMessage());
         }
         return respuesta;
     }
