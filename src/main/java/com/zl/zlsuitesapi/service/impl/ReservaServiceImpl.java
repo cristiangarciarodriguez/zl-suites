@@ -84,6 +84,7 @@ public class ReservaServiceImpl implements ReservaService {
     @Override
     public Reserva guardarReserva(Reserva reserva) {
 
+        validarDatosBasicosReserva(reserva);
         cargarDatosCompletosReserva(reserva);
         validarReserva(reserva, null);
         reserva.setPrecioTotal(calcularPrecioTotal(reserva));
@@ -114,6 +115,7 @@ public class ReservaServiceImpl implements ReservaService {
             reservaActualizada.setNumeroHuespedes(reserva.getNumeroHuespedes());
             reservaActualizada.setServicios(reserva.getServicios());
 
+            validarDatosBasicosReserva(reserva);
             cargarDatosCompletosReserva(reservaActualizada);
 
             //Valido la nueva reserva con los nuevos datos
@@ -215,29 +217,48 @@ public class ReservaServiceImpl implements ReservaService {
      */
     @Override
     public void validarReserva(Reserva reserva, Long idReservaActual) {
-        //Compruebo que la fecha de entrada no se anterior al momento en el que se hace la reserva
+
+        // Compruebo que el cliente exista
+        if (reserva.getCliente() == null || reserva.getCliente().getId() == null) {
+            throw new IllegalArgumentException("El cliente es obligatorio");
+        }
+
+        // Compruebo que el apartamento exista
+        if (reserva.getApartamento() == null || reserva.getApartamento().getId() == null) {
+            throw new IllegalArgumentException("El apartamento es obligatorio");
+        }
+
+        // Compruebo que las fechas no estén vacías
+        if (reserva.getFechaEntrada() == null || reserva.getFechaSalida() == null) {
+            throw new IllegalArgumentException("La fecha de entrada y salida son obligatorias");
+        }
+
+        // Compruebo que la fecha de entrada no sea anterior a hoy
         if (reserva.getFechaEntrada().isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de entrada no puede ser anterior a hoy");
         }
 
-        // Compruebo que el número de huespedes no sea menos que 1
-        if (reserva.getNumeroHuespedes() == null || reserva.getNumeroHuespedes() <= 0) {
-            throw new IllegalArgumentException("El númeor de huespedes es obligatorio");
+        // Compruebo que la fecha de salida sea posterior a la entrada
+        if (!reserva.getFechaSalida().isAfter(reserva.getFechaEntrada())) {
+            throw new IllegalArgumentException("La fecha de salida debe ser posterior a la fecha de entrada");
         }
 
-        //Compruebo disponibilidad
+        // Compruebo que el número de huéspedes sea válido
+        if (reserva.getNumeroHuespedes() == null || reserva.getNumeroHuespedes() <= 0) {
+            throw new IllegalArgumentException("El número de huéspedes es obligatorio");
+        }
+
+        // Compruebo disponibilidad
         if (!comprobarDisponibilidad(reserva, idReservaActual)) {
             throw new IllegalArgumentException("Apartamento ocupado en esas fechas");
         }
 
-        // Compruebo capacidad
+        // Compruebo disponibilidad de cochera
+        validarCocherasDisponibles(reserva, idReservaActual);
+
+        // Compruebo capacidad máxima
         if (reserva.getApartamento().getCapacidad() < reserva.getNumeroHuespedes()) {
             throw new IllegalArgumentException("El número de huéspedes supera la capacidad del apartamento");
-        }
-
-        //Compruebo fechas
-        if (!reserva.getFechaSalida().isAfter(reserva.getFechaEntrada())) {
-            throw new IllegalArgumentException("La fecha de salida debe ser posterior a la fecha de entrada");
         }
     }
 
@@ -286,7 +307,6 @@ public class ReservaServiceImpl implements ReservaService {
         if (apartamento == null || cliente == null) {
             throw new IllegalArgumentException("Cliente o apartamento no encontrado");
         }
-
         if (serviciosPostman != null) {
             for (ServicioExtra servicioExtra : serviciosPostman) {
                 servicioEncontrado = servicioExtraRepository.findById(servicioExtra.getId())
@@ -295,13 +315,81 @@ public class ReservaServiceImpl implements ReservaService {
                 if (servicioEncontrado == null) {
                     throw new IllegalArgumentException("Servicio extra no encontrado");
                 }
-
                 serviciosContratados.add(servicioEncontrado);
             }
         }
-
         reserva.setApartamento(apartamento);
         reserva.setCliente(cliente);
         reserva.setServicios(serviciosContratados);
+    }
+
+    private void validarCocherasDisponibles(Reserva reserva, Long idReservaActual) {
+        List<Reserva> reservas;
+        List<Reserva> reservasSolapadas = new ArrayList<>();
+        int cocherasOcupadas = 0;
+        boolean solicitaCochera = false;
+        boolean esLaMismaReserva;
+        boolean fechaSolapada;
+        int maxCocheras = 4;
+
+        List<ServicioExtra> serviciosAContratar = reserva.getServicios();
+
+        // Si la reserva a validar contiene "Plaza de garaje" en los servicios extra solicitados
+        // compruebo si hay plazas disponibles.
+        for (ServicioExtra servicioExtra : serviciosAContratar) {
+            if (servicioExtra.getNombre().equalsIgnoreCase("Plaza de garaje")) {
+                solicitaCochera = true;
+            }
+        }
+        if (solicitaCochera) {
+            reservas = reservaRepository.findAll();
+
+            // Busco en las reservas obviando la misma (en el caso de Actualizar reserva)
+            for (Reserva reservaExistente : reservas) {
+                esLaMismaReserva = false;
+
+                if (idReservaActual != null) {
+                    if (reservaExistente.getId().equals(idReservaActual)) {
+                        esLaMismaReserva = true;
+                    }
+                }
+                fechaSolapada = reserva.getFechaEntrada().isBefore(reservaExistente.getFechaSalida())
+                        && reserva.getFechaSalida().isAfter(reservaExistente.getFechaEntrada());
+
+                if (!esLaMismaReserva && fechaSolapada) {
+                    reservasSolapadas.add(reservaExistente);
+                }
+            }
+
+            for (Reserva reservaSolapada : reservasSolapadas) {
+                for (ServicioExtra servicioExtra : reservaSolapada.getServicios()) {
+                    if (servicioExtra.getNombre().equalsIgnoreCase("Plaza de garaje")) {
+                        cocherasOcupadas++;
+                    }
+                }
+            }
+            if (cocherasOcupadas >= maxCocheras) {
+                throw new IllegalArgumentException("No hay plazas de garaje disponibles para esas fechas");
+            }
+        }
+    }
+
+    private void validarDatosBasicosReserva(Reserva reserva) {
+
+        if (reserva.getCliente() == null || reserva.getCliente().getId() == null) {
+            throw new IllegalArgumentException("El cliente es obligatorio");
+        }
+
+        if (reserva.getApartamento() == null || reserva.getApartamento().getId() == null) {
+            throw new IllegalArgumentException("El apartamento es obligatorio");
+        }
+
+        if (reserva.getFechaEntrada() == null || reserva.getFechaSalida() == null) {
+            throw new IllegalArgumentException("La fecha de entrada y salida son obligatorias");
+        }
+
+        if (reserva.getNumeroHuespedes() == null || reserva.getNumeroHuespedes() <= 0) {
+            throw new IllegalArgumentException("El número de huéspedes es obligatorio");
+        }
     }
 }

@@ -165,8 +165,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             },
             "servicios": serviciosSeleccionados
         }
-        await ReservaAPI.actualizar(reservaActualizada, idReserva)
-        location.reload()
+        try {
+            await ReservaAPI.actualizar(reservaActualizada, idReserva)
+            location.reload()
+        } catch (error) {
+            alert(error.message)
+        }
     })
 
     //Eliminar reserva
