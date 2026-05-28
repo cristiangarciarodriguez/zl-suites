@@ -104,9 +104,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             email: document.getElementById("email").value,
             telefono: document.getElementById("telefono").value,
         }
-
-        await ClienteAPI.actualizar(cliente, idCliente);
-        location.reload()
+        try {
+            await ClienteAPI.actualizar(cliente, idCliente);
+            location.reload()
+        } catch (error) {
+            alert(error.message)
+        }
     })
 
     //ELiminar cliente

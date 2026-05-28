@@ -125,6 +125,16 @@ public class ClienteServiceImpl implements ClienteService {
      * @throws IllegalArgumentException si el email o el teléfono ya existen
      */
     private void validarDatosUnicos(Cliente cliente, Long idClienteActual) {
+        if (cliente.getNombre() == null || cliente.getNombre().isBlank()) {
+            throw new IllegalArgumentException("El nombre es obligatorio");
+        }
+        if (cliente.getTelefono() == null || cliente.getTelefono().isBlank()) {
+            throw new IllegalArgumentException("El teléfono es obligatorio");
+        }
+
+        if (cliente.getEmail() == null || cliente.getEmail().isBlank()) {
+            throw new IllegalArgumentException("El email es obligatorio");
+        }
 
         Cliente clienteConTelefono = clienteRepository.findByTelefono(cliente.getTelefono());
         Cliente clienteConEmail = clienteRepository.findByEmail(cliente.getEmail());

@@ -45,8 +45,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             "email": document.getElementById("email").value,
             "telefono": document.getElementById("telefono").value,
         }
-        await ClienteAPI.crear(cliente);
-        location.reload()
+        try {
+            await ClienteAPI.crear(cliente);
+            location.reload()
+        } catch (error) {
+            alert(error.message)
+        }
     })
 
 
