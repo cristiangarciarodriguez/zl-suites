@@ -3,6 +3,7 @@ const URL_BASE_V1 = "http://localhost:8080/api/v1"
 export async function fetchApi(method = 'GET', ruta, body = null) {
     let url = `${URL_BASE_V1}${ruta}`;
     let respuesta = {};
+    let resultado = null;
 
     if (method === 'POST' || method === 'PUT') {
         respuesta = await fetch(url, {
@@ -24,9 +25,8 @@ export async function fetchApi(method = 'GET', ruta, body = null) {
         throw new Error(mensaje);
     }
 
-    if (method === "DELETE") {
-        return null;
-    } else {
-        return await respuesta.json();
+    if (method !== "DELETE") {
+        resultado = await respuesta.json();
     }
+    return resultado;
 }

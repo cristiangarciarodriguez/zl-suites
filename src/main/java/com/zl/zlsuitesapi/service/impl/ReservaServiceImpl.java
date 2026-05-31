@@ -323,6 +323,24 @@ public class ReservaServiceImpl implements ReservaService {
         reserva.setServicios(serviciosContratados);
     }
 
+    /**
+     * Comprueba si existen plazas de garaje disponibles para las fechas de una
+     * reserva.
+     *
+     * Si la reserva solicita el servicio extra "Plaza de garaje", se buscan
+     * todas las reservas que se solapan en fechas con la reserva actual y se
+     * contabilizan las plazas de garaje ya ocupadas. En caso de que se alcance
+     * el número máximo permitido de plazas, se lanza una excepción.
+     *
+     * Durante una actualización se excluye la propia reserva para evitar
+     * contabilizarla como ocupada.
+     *
+     * @param reserva reserva que se desea validar
+     * @param idReservaActual identificador de la reserva actual cuando se está
+     * actualizando. Será {@code null} en operaciones de creación.
+     * @throws IllegalArgumentException si no hay plazas de garaje disponibles
+     * para las fechas indicadas
+     */
     private void validarCocherasDisponibles(Reserva reserva, Long idReservaActual) {
         List<Reserva> reservas;
         List<Reserva> reservasSolapadas = new ArrayList<>();
@@ -330,7 +348,7 @@ public class ReservaServiceImpl implements ReservaService {
         boolean solicitaCochera = false;
         boolean esLaMismaReserva;
         boolean fechaSolapada;
-        int maxCocheras = 4;
+        int maxCocheras = 2;
 
         List<ServicioExtra> serviciosAContratar = reserva.getServicios();
 
@@ -374,6 +392,17 @@ public class ReservaServiceImpl implements ReservaService {
         }
     }
 
+    /**
+     * Valida los datos básicos de una reserva.
+     *
+     * Comprueba que la reserva tenga un cliente y un apartamento asociados, que
+     * las fechas de entrada y salida estén informadas y que el número de
+     * huéspedes sea válido.
+     *
+     * @param reserva reserva que se desea validar
+     * @throws IllegalArgumentException si falta algún dato obligatorio o alguno
+     * de los valores no es válido
+     */
     private void validarDatosBasicosReserva(Reserva reserva) {
 
         if (reserva.getCliente() == null || reserva.getCliente().getId() == null) {

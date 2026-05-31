@@ -141,6 +141,16 @@ public class ApartamentoServiceImpl implements ApartamentoService {
         return reservas;
     }
 
+    /**
+     * Valida los datos básicos de un apartamento.
+     *
+     * Comprueba que el número del apartamento esté informado, que la capacidad
+     * sea mayor que cero y que el precio por noche tenga un valor válido.
+     *
+     * @param apartamento apartamento que se desea validar
+     * @throws IllegalArgumentException si alguno de los datos es nulo o no
+     * cumple las restricciones establecidas
+     */
     private void validarDatosBasicos(Apartamento apartamento) {
 
         if (apartamento.getNumero() == null) {

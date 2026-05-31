@@ -362,22 +362,29 @@ El proyecto incluye un diagrama UML con:
 ![UML](documents/uml/UML_ZL_SUITES.png)
 
 ---
+## Vídeo de presentación
 
-# Validaciones implementadas
+Vídeo de defensa del proyecto:
 
-## Clientes
+[Ver vídeo en YouTube](https://youtu.be/-Uzhs7Q9a88)
 
-- Email único
-- Teléfono único
+## Marcas de tiempo
 
-## Reservas
-
-- Comprobación de disponibilidad
-- Validación de fechas
-- Validación de capacidad máxima
-- Cálculo automático del precio total
-
----
+- [00:00 Introducción y README](https://youtu.be/-Uzhs7Q9a88)
+- [01:00 UML](https://youtu.be/-Uzhs7Q9a88?t=60)
+- [01:21 Backend (CAPAS) ](https://youtu.be/-Uzhs7Q9a88?t=81)
+- [04:51 Frontend (STATIC)](https://youtu.be/-Uzhs7Q9a88?t=291)
+- [07:01 TEST](https://youtu.be/-Uzhs7Q9a88?t=421)
+- [07:42 Postman (API CLIENTES)](https://youtu.be/-Uzhs7Q9a88?t=463)
+- [08:33 Postman (API APARTAMENTOS)](https://youtu.be/-Uzhs7Q9a88?t=513)
+- [10:37 Postman (API SERVICIOS)](https://youtu.be/-Uzhs7Q9a88?t=634)
+- [12:00 Postman (Validaciones cliente y apartamento API)](https://youtu.be/-Uzhs7Q9a88?t=720)
+- [12:50 Postman (API RESERVAS)](https://youtu.be/-Uzhs7Q9a88?t=770)
+- [16:55 Interfaz web (INTRO ESTRUCTRA COMÚN Y VALIDACIONES FORMULARIOS)](https://youtu.be/-Uzhs7Q9a88?t=1015)
+- [18:04 Interfaz web (APARTAMENTOS )](https://youtu.be/-Uzhs7Q9a88?t=1084)
+- [19:02 Interfaz web (CLIENTES)](https://youtu.be/-Uzhs7Q9a88?t=1142)
+- [20:30 Interfaz web (SERVICIOS EXTRA)](https://youtu.be/-Uzhs7Q9a88?t=1230)
+- [21:09 Interfaz web (RESERVAS)](https://youtu.be/-Uzhs7Q9a88?t=1269)
 
 # Autor
 
