@@ -32,20 +32,33 @@ Por ejemplo, una estancia de tres noches en un apartamento de 80 € con un serv
 
 ## Ejecución local
 
-Requisitos probados con JDK 25, Maven 3.9.13 y Git. La primera compilación requiere acceso a Maven Central si las dependencias aún no están en la caché local.
+Necesitas JDK 25 y Git. El proyecto incluye Maven Wrapper 3.3.4 en modo `only-script`, configurado para Maven 3.9.13. La primera ejecución necesita conexión para descargar Maven y las dependencias que falten.
+
+Desde una terminal de macOS o Linux ejecuta los siguientes comandos.
 
 ```bash
 git clone https://github.com/cristiangarciarodriguez/zl-suites.git
 cd zl-suites
-mvn test
-mvn spring-boot:run -Dspring-boot.run.arguments=--server.address=127.0.0.1
+./mvnw clean package
+./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.address=127.0.0.1
 ```
+
+En PowerShell, ejecuta estos comandos dentro de la carpeta del proyecto.
+
+```powershell
+.\mvnw.cmd clean package
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--server.address=127.0.0.1"
+```
+
+La compilación, las pruebas y el arranque se verificaron en macOS con JDK 25.0.2. En Linux ARM64 se comprobó el Wrapper con `./mvnw validate`. Los comandos de Windows quedan pendientes de ejecución en ese sistema.
 
 Abre [http://localhost:8080/](http://localhost:8080/) en el mismo equipo. El frontend utiliza ese origen para llamar a la API. El puerto 8080 debe estar libre. Detén el proceso con `Ctrl+C`.
 
 Spring Boot sirve las páginas y la API. Al arrancar, los inicializadores cargan clientes, apartamentos, servicios y reservas de ejemplo en H2. Los cambios se pierden al detener el proceso. La [consola H2](http://localhost:8080/h2-console/) utiliza la configuración de [application.properties](src/main/resources/application.properties).
 
-La configuración académica incluye consola de base de datos y trazas SQL para desarrollo. Mantén esta instancia en local. Para probar el proyecto en Internet utiliza la demo enlazada al inicio.
+Esta aplicación educativa está destinada a ejecución local. No está preparada para exponerse directamente a Internet. La configuración académica incluye consola de base de datos y trazas SQL para desarrollo. Mantén esta instancia en local. Para probar el proyecto en Internet utiliza la demo enlazada al inicio.
+
+Para buscar un teléfono de ejemplo utiliza el sufijo numérico. El buscador original convierte la consulta a minúsculas y no reconoce el prefijo en mayúsculas de los identificadores ficticios.
 
 ## Arquitectura
 
@@ -57,7 +70,7 @@ La configuración académica incluye consola de base de datos y trazas SQL para 
 | [Repositorios](src/main/java/com/zl/zlsuitesapi/repository) | Spring Data JPA proporciona las operaciones de persistencia y las consultas por cliente y apartamento. |
 | [Modelo](src/main/java/com/zl/zlsuitesapi/model) | Hibernate relaciona las entidades JPA con las tablas de H2. |
 
-El proyecto utiliza Spring Boot 4.0.6 y Java 25. Maven gestiona la compilación, Datafaker genera nombres de ejemplo y springdoc OpenAPI proporciona la documentación interactiva. Las versiones declaradas se pueden consultar en [pom.xml](pom.xml).
+Esta revisión usa Java 25 y Spring Boot 4.1.4 con Spring Framework 7.0.12, Hibernate ORM 7.4.18.Final, H2 2.4.240 y Tomcat 11.0.30. Datafaker 2.2.2 genera nombres de ejemplo y springdoc OpenAPI 3.2.1 proporciona la documentación interactiva. Las versiones declaradas se pueden consultar en [pom.xml](pom.xml).
 
 ### Relaciones JPA
 
@@ -95,7 +108,7 @@ curl http://localhost:8080/api/v1/apartamentos
 
 ## Pruebas
 
-La [suite de pruebas](src/test/java/com/zl/zlsuitesapi) utiliza JUnit Jupiter y `@SpringBootTest`. Incluye una comprobación de carga del contexto y 35 pruebas de integración de servicios con H2. Entre los casos cubiertos están las fechas solapadas, el cálculo de noches y del precio sin extras y la actualización de clientes.
+La [suite de pruebas](src/test/java/com/zl/zlsuitesapi) utiliza JUnit Jupiter 6.0.3 y `@SpringBootTest`. Incluye una comprobación de carga del contexto y 35 pruebas de integración de servicios con H2. Entre los casos cubiertos están las fechas solapadas, el cálculo de noches y del precio sin extras y la actualización de clientes.
 
 | Área | Pruebas |
 | --- | ---: |
@@ -105,7 +118,7 @@ La [suite de pruebas](src/test/java/com/zl/zlsuitesapi) utiliza JUnit Jupiter y 
 | Servicios extra | 6 |
 | Contexto de Spring | 1 |
 
-Ejecuta `mvn test` para comprobar los 36 casos o `mvn package` para generar el JAR en `target/` después de las pruebas.
+Ejecuta `./mvnw test` para comprobar los 36 casos o `./mvnw package` para generar el JAR en `target/` después de las pruebas.
 
 ## Capturas y defensa
 
@@ -139,6 +152,10 @@ Las capturas corresponden a la entrega académica. Los datos de ejemplo visibles
 - [21:09 · Reservas](https://youtu.be/-Uzhs7Q9a88?t=1269)
 
 </details>
+
+## Componentes de terceros
+
+Consulta los [avisos de terceros y el inventario del binario histórico](THIRD_PARTY_NOTICES.md). Para ejecutar el proyecto, compila el código actual. El JAR de la entrega inicial se ha excluido del historial preparado para publicación.
 
 ## Autor
 
