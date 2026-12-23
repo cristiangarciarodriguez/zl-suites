@@ -27,8 +27,8 @@ public class ClienteInitializer {
             cliente = new Cliente();
 
             cliente.setNombre(faker.name().fullName());
-            cliente.setEmail("cliente" + i + "@gmail.com");
-            cliente.setTelefono("60000000" + i);
+            cliente.setEmail("cliente" + i + "@example.invalid");
+            cliente.setTelefono("DEMO-00" + i);
 
             clienteRepository.save(cliente);
         }

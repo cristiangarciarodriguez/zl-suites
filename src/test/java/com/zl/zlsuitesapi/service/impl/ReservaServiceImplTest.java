@@ -44,7 +44,7 @@ public class ReservaServiceImplTest {
     @BeforeEach
     void inicializar() {
 
-        cliente = new Cliente("Cristian", "cristian@gmail.com", "656644355");
+        cliente = new Cliente("Cristian", "prueba-alta@example.invalid", "TEST-001");
         cliente = clienteService.guardarCliente(cliente);
 
         apartamento = new Apartamento(101, 4, 100.0);

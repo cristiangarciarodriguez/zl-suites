@@ -1,6 +1,5 @@
 # Maven
 target/
-!.mvn/wrapper/maven-wrapper.jar
 
 # IntelliJ
 .idea/
@@ -38,4 +37,27 @@ target/
 # Environment variables
 .env
 
-target/
+# Configuración privada y variantes locales
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Otros artefactos y temporales
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+*.war
+*.log.*
+*.tmp
+*.swp
+*~
+out/
+*.lock.db
+*.temp.db

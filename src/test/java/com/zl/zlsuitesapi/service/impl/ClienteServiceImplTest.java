@@ -27,7 +27,7 @@ public class ClienteServiceImplTest {
 
     @BeforeEach
     void inicializar() {
-        cliente = new Cliente("Cristian", "cristian@gmail.com", "656644355");
+        cliente = new Cliente("Cristian", "prueba-alta@example.invalid", "TEST-001");
     }
 
     @Test
@@ -68,8 +68,8 @@ public class ClienteServiceImplTest {
 
         assertNotNull(guardado);
         assertEquals("Cristian", guardado.getNombre());
-        assertEquals("cristian@gmail.com", guardado.getEmail());
-        assertEquals("656644355", guardado.getTelefono());
+        assertEquals("prueba-alta@example.invalid", guardado.getEmail());
+        assertEquals("TEST-001", guardado.getTelefono());
 
         clienteService.eliminarCliente(guardado.getId());
     }
@@ -79,13 +79,13 @@ public class ClienteServiceImplTest {
     void actualizarClienteModificaCorrectamenteLosDatos() {
 
         Cliente guardado = clienteService.guardarCliente(cliente);
-        Cliente nuevosDatos = new Cliente("Pepe", "pepe@gmail.com", "611222333");
+        Cliente nuevosDatos = new Cliente("Pepe", "prueba-edicion@example.invalid", "TEST-002");
         Cliente actualizado = clienteService.actualizarCliente(guardado.getId(), nuevosDatos);
 
         assertNotNull(actualizado);
         assertEquals("Pepe", actualizado.getNombre());
-        assertEquals("pepe@gmail.com", actualizado.getEmail());
-        assertEquals("611222333", actualizado.getTelefono());
+        assertEquals("prueba-edicion@example.invalid", actualizado.getEmail());
+        assertEquals("TEST-002", actualizado.getTelefono());
 
         clienteService.eliminarCliente(actualizado.getId());
     }
